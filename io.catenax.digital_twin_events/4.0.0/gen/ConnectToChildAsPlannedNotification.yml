@@ -1,0 +1,406 @@
+---
+openapi: 3.0.3
+info:
+  title: Connect to Child As Planned Notification
+  version: v4
+  x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToChildAsPlannedNotification"
+servers:
+- url: catenax.io/api/v4
+  variables:
+    api-version:
+      default: v4
+paths:
+  /{tenant-id}/connect-to-child-as-planned-notification:
+    get:
+      tags:
+      - ConnectToChildAsPlannedNotification
+      operationId: getConnectToChildAsPlannedNotification
+      parameters:
+      - name: tenant-id
+        in: path
+        description: The ID of the tenant owning the requested Twin.
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          $ref: "#/components/responses/ConnectToChildAsPlannedNotification"
+        "400":
+          $ref: "#/components/responses/ClientError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          $ref: "#/components/schemas/Error"
+    Error:
+      type: object
+      required:
+      - details
+      properties:
+        message:
+          type: string
+          minLength: 1
+        path:
+          type: string
+          minLength: 1
+        details:
+          type: object
+          minLength: 1
+          additionalProperties:
+            type: object
+        code:
+          type: string
+          nullable: true
+    UuidTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.uuid:2.2.0#UuidTrait"
+      description: Matches any RFC 9562 UUID in 8-4-4-4-12 hexadecimal form regardless
+        of UUID version.
+      pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    DidUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#DidUriTrait"
+      description: Matches W3C DID syntax did:<method-name>:<method-specific-id> across
+        all DID methods.
+      pattern: "^did:[a-z0-9]+:(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+(?::(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+)*$"
+    SpecVersionTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#SpecVersionTrait"
+      description: Matches exact CloudEvents specification version 1.0.
+      pattern: ^1\.0$
+    ConnectToChildAsPlannedTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToChildAsPlannedTypeTrait"
+      description: Restricts the CloudEvents type attribute to net.catena-x.digitaltwinevents.ConnectToChildAsPlanned.v4.
+      pattern: ^net\.catena-x\.digitaltwinevents\.ConnectToChildAsPlanned\.v4$
+    BpnlUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#BpnlUriTrait"
+      description: Matches a Catena-X Legal Entity BPNL in URI form.
+      pattern: "^urn:bpn:BPNL[A-Z0-9]{12}$"
+    Timestamp:
+      type: string
+      pattern: "-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\\
+        .[0-9]+)?|(24:00:00(\\.0+)?))(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?"
+      x-samm-aspect-model-urn: "urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#Timestamp"
+      description: Describes a Property which contains the date and time with an optional
+        timezone.
+    JsonDataContentTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#JsonDataContentTypeTrait"
+      description: Matches the exact application/json media type.
+      pattern: ^application/json$
+    ConnectToChildAsPlannedDataschemaTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToChildAsPlannedDataschemaTrait"
+      description: Restricts dataschema to the Connect to Child As Planned Notification
+        4.0.0 JSON Schema URI.
+      pattern: ^https://raw\.githubusercontent\.com/eclipse-tractusx/sldt-semantic-models/main/io\.catenax\.digital_twin_events/4\.0\.0/gen/ConnectToChildAsPlannedNotification-schema\.json$
+    InformationTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#InformationTrait"
+      description: Trait restricting the notification information text to a maximum
+        length of 1000 characters.
+      maxLength: 1000
+    UuidUrnTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.uuid:2.2.0#UuidUrnTrait"
+      description: "Matches any RFC 9562 UUID in 8-4-4-4-12 hexadecimal form regardless\
+        \ of UUID version, optionally prefixed by urn:uuid:."
+      pattern: "(^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)|(^urn:uuid:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)"
+    QuantityValueCharacteristic:
+      type: number
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.quantity:3.0.0#QuantityValueCharacteristic"
+      description: The quantity value associated with the unit expressed as float.
+    ItemUnitEnumeration:
+      type: string
+      pattern: "[a-zA-Z]*:[a-zA-Z]+"
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.quantity:3.0.0#ItemUnitEnumeration"
+      description: Enumeration for common item units.
+      enum:
+      - unit:piece
+      - unit:set
+      - unit:pair
+      - unit:page
+      - unit:cycle
+      - unit:kilowattHour
+      - unit:gram
+      - unit:kilogram
+      - unit:tonneMetricTon
+      - unit:tonUsOrShortTonUkorus
+      - unit:ounceAvoirdupois
+      - unit:pound
+      - unit:metre
+      - unit:centimetre
+      - unit:kilometre
+      - unit:inch
+      - unit:foot
+      - unit:yard
+      - unit:squareCentimetre
+      - unit:squareMetre
+      - unit:squareInch
+      - unit:squareFoot
+      - unit:squareYard
+      - unit:cubicCentimetre
+      - unit:cubicMetre
+      - unit:cubicInch
+      - unit:cubicFoot
+      - unit:cubicYard
+      - unit:litre
+      - unit:millilitre
+      - unit:hectolitre
+      - unit:secondUnitOfTime
+      - unit:minuteUnitOfTime
+      - unit:hourUnitOfTime
+      - unit:day
+    ItemQuantityCharacteristic:
+      description: "Characteristic for measurements of an item (mass, count, linear,\
+        \ area, volume, misc)."
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.quantity:3.0.0#ItemQuantityCharacteristic"
+      type: object
+      properties:
+        value:
+          description: The quantity value associated with the unit.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.quantity:3.0.0#quantityValue"
+          allOf:
+          - $ref: "#/components/schemas/QuantityValueCharacteristic"
+        unit:
+          description: "The unit of an item. Common units may be related to mass,\
+            \ count, linear, area, volume or misc."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.quantity:3.0.0#itemUnit"
+          allOf:
+          - $ref: "#/components/schemas/ItemUnitEnumeration"
+      required:
+      - value
+      - unit
+    BpnlCharacteristic:
+      type: string
+      description: The provided regular expression ensures that the Business Partner
+        Number Legal Entity (BPNL) is composed of prefix 'BPNL' followed by 12 uppercase
+        alphanumeric characters.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.business_partner_number:4.0.0#BpnlCharacteristic"
+      pattern: "^BPNL[A-Z0-9]{12}$"
+    ValidityPeriodCharacteristic:
+      description: Characteristic for a validity period defined by an optional start
+        and an optional end timestamp.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#ValidityPeriodCharacteristic"
+      type: object
+      properties:
+        validTo:
+          description: End date of validity period.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#validTo"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+        validFrom:
+          description: Start date and time of validity period.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#validFrom"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+    ParentData:
+      description: Global asset ID and metadata of the parent part.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.industry_core.single_level_usage_as_planned:4.0.0#ParentData"
+      type: object
+      properties:
+        quantity:
+          description: Quantity of which the child part will be assembled into or
+            used in the parent part.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.industry_core.single_level_usage_as_planned:4.0.0#quantity"
+          allOf:
+          - $ref: "#/components/schemas/ItemQuantityCharacteristic"
+        createdOn:
+          description: Timestamp when the relation between the parent part and the
+            child part was created.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#createdOn"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+        businessPartner:
+          description: The Business Partner Number Legal Entity (BPNL) of the customer
+            of the parent part into which the child part will be assembled or used.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.industry_core.single_level_usage_as_planned:4.0.0#businessPartner"
+          allOf:
+          - $ref: "#/components/schemas/BpnlCharacteristic"
+        globalAssetId:
+          description: The fully anonymous ID in the dataspace of the part.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#globalAssetId"
+          allOf:
+          - $ref: "#/components/schemas/UuidUrnTrait"
+        lastModifiedOn:
+          description: Timestamp when the assembly or usage relationship between parent
+            part and child part was last modified.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#lastModifiedOn"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+        validityPeriod:
+          description: The period of time during which the parent-child relation is
+            valid. This relates to whether a child part can be built into or used
+            in the production of the parent part at a given time. If no validity period
+            is given the relation is considered valid at any point in time.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#validityPeriod"
+          allOf:
+          - $ref: "#/components/schemas/ValidityPeriodCharacteristic"
+      required:
+      - quantity
+      - createdOn
+      - businessPartner
+      - globalAssetId
+    SetOfParentItemsCharacteristic:
+      description: Set of parent items the given child object will be assembled into
+        or used in (one structural level up).
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.industry_core.single_level_usage_as_planned:4.0.0#SetOfParentItemsCharacteristic"
+      type: array
+      items:
+        $ref: "#/components/schemas/ParentData"
+      uniqueItems: true
+    ConnectToChildAsPlannedData:
+      description: "Business payload for a single as-planned child part type, carrying\
+        \ optional free-text information, the child global asset ID, and its parentItems\
+        \ from Industry Core SingleLevelUsageAsPlanned 4.0.0."
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToChildAsPlannedData"
+      type: object
+      properties:
+        information:
+          description: Optional human-readable information describing an Industry
+            Core event or notification.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#information"
+          allOf:
+          - $ref: "#/components/schemas/InformationTrait"
+        globalAssetId:
+          description: The fully anonymous ID in the dataspace of the part.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#globalAssetId"
+          allOf:
+          - $ref: "#/components/schemas/UuidUrnTrait"
+        parentItems:
+          description: Set of parent parts in which the given child object will be
+            assembled into or used (one structural level up).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.industry_core.single_level_usage_as_planned:4.0.0#parentItems"
+          allOf:
+          - $ref: "#/components/schemas/SetOfParentItemsCharacteristic"
+      required:
+      - globalAssetId
+      - parentItems
+    ConnectToChildAsPlannedDataCharacteristic:
+      description: Characteristic referencing the as-planned Connect to Child payload
+        entity.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToChildAsPlannedDataCharacteristic"
+      type: object
+      allOf:
+      - $ref: "#/components/schemas/ConnectToChildAsPlannedData"
+    ConnectToChildAsPlannedNotification:
+      description: Single-item CloudEvent notification for Unique ID Push to connect
+        a digital twin with its as-planned child digital twin (top-down notification)
+        as specified in Catena-X standard CX-0151. Multiple notifications can be sent
+        together using HTTP Content-Type application/cloudevents-batch+json.
+      type: object
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToChildAsPlannedNotification"
+      properties:
+        id:
+          description: "Unique identifier for the event (RFC 9562 UUID, version-agnostic).\
+            \ The emitter MUST ensure that source + id is unique for each distinct\
+            \ event, and receivers MUST treat it as an opaque identifier without assuming\
+            \ a specific UUID version."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#id"
+          allOf:
+          - $ref: "#/components/schemas/UuidTrait"
+        source:
+          description: The W3C Decentralized Identifier (DID) of the Event Emitter
+            as a URI-reference (supporting any DID method such as did:web or did:key).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#source"
+          allOf:
+          - $ref: "#/components/schemas/DidUriTrait"
+        specversion:
+          description: CloudEvents specification version. MUST be 1.0.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#specversion"
+          allOf:
+          - $ref: "#/components/schemas/SpecVersionTrait"
+        type:
+          description: Hard-pinned CloudEvents event type identifier for Connect to
+            Child As Planned v4 notifications.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#connectToChildAsPlannedType"
+          allOf:
+          - $ref: "#/components/schemas/ConnectToChildAsPlannedTypeTrait"
+        sourcebpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the Event
+            Emitter in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#sourcebpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        targetbpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the intended
+            Recipient in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#targetbpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        time:
+          description: RFC 3339 timestamp of when the event occurred.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#time"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+        datacontenttype:
+          description: "Media type of the data payload pinned to application/json\
+            \ (RFC 2046). Optional, but RECOMMENDED to be specified whenever data\
+            \ is set; defaults to application/json if omitted."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#jsonDataContentType"
+          allOf:
+          - $ref: "#/components/schemas/JsonDataContentTypeTrait"
+        dataschema:
+          description: Mandatory hard-pinned URI of the Connect to Child As Planned
+            Notification v4 JSON Schema.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#connectToChildAsPlannedDataschema"
+          allOf:
+          - $ref: "#/components/schemas/ConnectToChildAsPlannedDataschemaTrait"
+        data:
+          description: Mandatory domain-specific payload for net.catena-x.digitaltwinevents.ConnectToChildAsPlanned.v4.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#connectToChildAsPlannedData"
+          allOf:
+          - $ref: "#/components/schemas/ConnectToChildAsPlannedDataCharacteristic"
+      required:
+      - id
+      - source
+      - specversion
+      - type
+      - sourcebpnl
+      - targetbpnl
+      - time
+      - dataschema
+      - data
+  responses:
+    Unauthorized:
+      description: The requesting user or client is not authenticated.
+    Forbidden:
+      description: The requesting user or client is not authorized to access resources.
+    NotFoundError:
+      description: The requested resource has not been found.
+    ClientError:
+      description: Payload or user input is invalid. See error details in the payload
+        for more information.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ConnectToChildAsPlannedNotification:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ConnectToChildAsPlannedNotification"
+      description: The request was successful.
+  requestBodies:
+    ConnectToChildAsPlannedNotification:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ConnectToChildAsPlannedNotification"
+      required: true

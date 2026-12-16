@@ -1,0 +1,224 @@
+---
+openapi: 3.0.3
+info:
+  title: Cloud Event
+  version: v1
+  x-samm-aspect-model-urn: "urn:samm:io.catenax.cloudevent:1.0.0#CloudEvent"
+servers:
+- url: catenax.io/api/v1
+  variables:
+    api-version:
+      default: v1
+paths:
+  /{tenant-id}/cloud-event:
+    get:
+      tags:
+      - CloudEvent
+      operationId: getCloudEvent
+      parameters:
+      - name: tenant-id
+        in: path
+        description: The ID of the tenant owning the requested Twin.
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          $ref: "#/components/responses/CloudEvent"
+        "400":
+          $ref: "#/components/responses/ClientError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          $ref: "#/components/schemas/Error"
+    Error:
+      type: object
+      required:
+      - details
+      properties:
+        message:
+          type: string
+          minLength: 1
+        path:
+          type: string
+          minLength: 1
+        details:
+          type: object
+          minLength: 1
+          additionalProperties:
+            type: object
+        code:
+          type: string
+          nullable: true
+    UuidTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.uuid:2.2.0#UuidTrait"
+      description: Matches any RFC 9562 UUID in 8-4-4-4-12 hexadecimal form regardless
+        of UUID version.
+      pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    DidUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#DidUriTrait"
+      description: Matches W3C DID syntax did:<method-name>:<method-specific-id> across
+        all DID methods.
+      pattern: "^did:[a-z0-9]+:(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+(?::(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+)*$"
+    SpecVersionTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#SpecVersionTrait"
+      description: Matches exact CloudEvents specification version 1.0.
+      pattern: ^1\.0$
+    EventTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#EventTypeTrait"
+      description: "Enforces domain net.catena-x, a single lowercase use-case segment\
+        \ (no business domain), CamelCase specifier, and major-only version v<major>."
+      pattern: "^net\\.catena-x\\.[a-z][a-z0-9_]*\\.[A-Z][A-Za-z0-9]*\\.v[0-9]+$"
+    BpnlUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#BpnlUriTrait"
+      description: Matches a Catena-X Legal Entity BPNL in URI form.
+      pattern: "^urn:bpn:BPNL[A-Z0-9]{12}$"
+    Timestamp:
+      type: string
+      pattern: "-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\\
+        .[0-9]+)?|(24:00:00(\\.0+)?))(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?"
+      x-samm-aspect-model-urn: "urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#Timestamp"
+      description: Describes a Property which contains the date and time with an optional
+        timezone.
+    DataContentTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#DataContentTypeTrait"
+      description: Matches RFC 2046 media types including optional semicolon-separated
+        parameters.
+      pattern: "^[a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+(?:\\s*;\\s*[a-zA-Z0-9!#$&^_.+-]+=[^\\\
+        s;]+)*$"
+    ResourcePath:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#ResourcePath"
+      description: The path of a resource.
+    SubjectTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#SubjectTrait"
+      description: "Constrains CloudEvents subject to a non-empty technical string\
+        \ (length >= 1), as required by the CloudEvents v1.0 specification when subject\
+        \ is present."
+      minLength: 1
+    CloudEvent:
+      description: Generic Catena-X CloudEvents v1.0 envelope Aspect used to validate
+        generic CloudEvent compliance (Stage 1) before evaluating dataschema or type
+        for domain-specific validation. Additional fields such as data or extension
+        attributes are permitted at the root object.
+      type: object
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.cloudevent:1.0.0#CloudEvent"
+      properties:
+        id:
+          description: "Unique identifier for the event (RFC 9562 UUID, version-agnostic).\
+            \ The emitter MUST ensure that source + id is unique for each distinct\
+            \ event, and receivers MUST treat it as an opaque identifier without assuming\
+            \ a specific UUID version."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#id"
+          allOf:
+          - $ref: "#/components/schemas/UuidTrait"
+        source:
+          description: The W3C Decentralized Identifier (DID) of the Event Emitter
+            as a URI-reference (supporting any DID method such as did:web or did:key).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#source"
+          allOf:
+          - $ref: "#/components/schemas/DidUriTrait"
+        specversion:
+          description: CloudEvents specification version. MUST be 1.0.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#specversion"
+          allOf:
+          - $ref: "#/components/schemas/SpecVersionTrait"
+        type:
+          description: Event type identifier following reverse-DNS notation net.catena-x.<use
+            case>.<Specifier>.v<major> with no separate business domain segment.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#type"
+          allOf:
+          - $ref: "#/components/schemas/EventTypeTrait"
+        sourcebpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the Event
+            Emitter in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#sourcebpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        time:
+          description: RFC 3339 timestamp of when the event occurred.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#time"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+        datacontenttype:
+          description: "RFC 2046 media type of the data payload. Optional, but RECOMMENDED\
+            \ to be specified whenever data is set; defaults to application/json if\
+            \ omitted."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#datacontenttype"
+          allOf:
+          - $ref: "#/components/schemas/DataContentTypeTrait"
+        dataschema:
+          description: "URI identifying the schema that the event adheres to. Optional,\
+            \ but RECOMMENDED to be specified whenever data is set."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#dataschema"
+          allOf:
+          - $ref: "#/components/schemas/ResourcePath"
+        targetbpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the intended
+            Recipient in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#targetbpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        subject:
+          description: "Subject of the event in the context of the event producer.\
+            \ Optional; if present, MUST be a non-empty string per the CloudEvents\
+            \ v1.0 specification."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#subject"
+          allOf:
+          - $ref: "#/components/schemas/SubjectTrait"
+      required:
+      - id
+      - source
+      - specversion
+      - type
+      - sourcebpnl
+      - time
+  responses:
+    Unauthorized:
+      description: The requesting user or client is not authenticated.
+    Forbidden:
+      description: The requesting user or client is not authorized to access resources.
+    NotFoundError:
+      description: The requested resource has not been found.
+    ClientError:
+      description: Payload or user input is invalid. See error details in the payload
+        for more information.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    CloudEvent:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/CloudEvent"
+      description: The request was successful.
+  requestBodies:
+    CloudEvent:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/CloudEvent"
+      required: true

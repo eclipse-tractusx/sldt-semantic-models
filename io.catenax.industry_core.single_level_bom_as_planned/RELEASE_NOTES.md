@@ -2,6 +2,13 @@
 
 All notable changes to this model will be documented in this file.
 
+## [5.0.0] 2026-12-16
+
+### Changed
+
+- Upgraded to SAMM 2.2.0 and `io.catenax.shared.industry_core.common:2.0.0` (version-agnostic RFC 9562 `globalAssetId`).
+- Defined local `businessPartner` property using `io.catenax.shared.business_partner_number:4.0.0` (uppercase-only `BpnlCharacteristic`) explicitly describing the supplier providing the child part.
+
 ## [4.0.0] 26.09
 
 - semanticId has been changed from `io.catenax.single_level_bom_as_planned` to `io.catenax.industry_core.single_level_bom_as_planned`

@@ -2,6 +2,12 @@
 
 All notable changes to this model will be documented in this file.
 
+## [2.2.0] 2026-12-16
+
+### Added
+
+- Added version-agnostic RFC 9562 UUID elements (`uuidProperty`, `UuidTrait`, `uuidUrnProperty`, `UuidUrnTrait`, `UuidCharacteristic`, `UuidRegularExpression`, `UuidUrnRegularExpression`) ignoring the UUID version while keeping existing `UuidV4*` elements for backward compatibility.
+
 ### [2.1.0] 26.09
 
 - Removed aspect element

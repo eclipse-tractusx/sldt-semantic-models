@@ -1,0 +1,61 @@
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.2.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ce: <urn:samm:io.catenax.shared.cloudevents:1.0.0#> .
+@prefix ext-uuid: <urn:samm:io.catenax.shared.uuid:2.1.0#> .
+@prefix : <urn:samm:io.catenax.ccm.certificate_request:1.0.0#> .
+
+:CertificateRequestEvent a samm:Aspect ;
+   samm:preferredName "Certificate Request Event"@en ;
+   samm:description "Aspect model for Company Certificate Management request CloudEvents."@en ;
+   samm:properties ( :event ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+:event a samm:Property ;
+   samm:preferredName "Event"@en ;
+   samm:description "CloudEvent envelope containing the Certificate Request payload."@en ;
+   samm:characteristic :CertificateRequestCloudEventCharacteristic .
+
+:CertificateRequestCloudEventCharacteristic a samm-c:SingleEntity ;
+   samm:preferredName "Certificate Request CloudEvent Characteristic"@en ;
+   samm:dataType :CertificateRequestCloudEvent .
+
+:CertificateRequestCloudEvent a samm:Entity ;
+   samm:extends ce:CloudEvent ;
+   samm:preferredName "Certificate Request CloudEvent"@en ;
+   samm:description "Concrete CloudEvent extending the Catena-X base event structure with Certificate Request data."@en ;
+   samm:properties (
+      [ samm:property ce:type ; samm:exampleValue "net.catena-x.ccm.CertificateRequest.v1" ]
+      [ samm:property ce:datacontenttype ; samm:optional true ; samm:exampleValue "application/json" ]
+      [ samm:property ce:dataschema ; samm:optional true ; samm:exampleValue "https://github.com/catenax-eV/catenax-ev.github.io/tree/main/docs/standards/CX-0135-CompanyCertificateManagement/assets/CertificateRequest.v1.json"^^xsd:anyURI ]
+      :data
+   ) .
+
+:data a samm:Property ;
+   samm:preferredName "Data"@en ;
+   samm:description "Domain-specific payload for net.catena-x.ccm.CertificateRequest.v1."@en ;
+   samm:characteristic :CertificateRequestDataCharacteristic .
+
+:CertificateRequestDataCharacteristic a samm-c:SingleEntity ;
+   samm:preferredName "Certificate Request Data Characteristic"@en ;
+   samm:dataType :CertificateRequestData .
+
+:CertificateRequestData a samm:Entity ;
+   samm:preferredName "Certificate Request Data"@en ;
+   samm:description "Payload entity containing request ID and requested certificate type."@en ;
+   samm:properties ( :requestId :certificateType ) .
+
+:requestId a samm:Property ;
+   samm:preferredName "Request ID"@en ;
+   samm:description "Unique identifier for the certificate request."@en ;
+   samm:characteristic ext-uuid:UuidV4Trait ;
+   samm:exampleValue "123e4567-e89b-12d3-a456-426614174000" .
+
+:certificateType a samm:Property ;
+   samm:preferredName "Certificate Type"@en ;
+   samm:description "Requested certificate standard or type."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "iso9001" .

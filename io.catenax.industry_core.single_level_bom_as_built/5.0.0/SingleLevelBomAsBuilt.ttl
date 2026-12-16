@@ -1,0 +1,78 @@
+#######################################################################
+# Copyright (c) 2022 BASF SE
+# Copyright (c) 2022 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
+# Copyright (c) 2022 Fraunhofer-Gesellschaft zur Foerderung der angewandten Forschung e.V. (represented by Fraunhofer ISST & Fraunhofer IML)
+# Copyright (c) 2022 German Edge Cloud GmbH & Co. KG
+# Copyright (c) 2022 Henkel AG & Co. KGaA
+# Copyright (c) 2022 Mercedes Benz AG
+# Copyright (c) 2022 Robert Bosch Manufacturing Solutions GmbH
+# Copyright (c) 2022 SAP SE
+# Copyright (c) 2022 Siemens AG
+# Copyright (c) 2022 T-Systems International GmbH
+# Copyright (c) 2022 ZF Friedrichshafen AG
+# Copyright (c) 2026 Catena-X Automotive Network e.V.
+# Copyright (c) 2026 Volkswagen AG
+# Copyright (c) 2022 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This work is made available under the terms of the
+# Creative Commons Attribution 4.0 International (CC-BY-4.0) license,
+# which is available at
+# https://creativecommons.org/licenses/by/4.0/legalcode.
+#
+# SPDX-License-Identifier: CC-BY-4.0
+#######################################################################
+
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.2.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#> .
+@prefix samm-e: <urn:samm:org.eclipse.esmf.samm:entity:2.2.0#> .
+@prefix unit: <urn:samm:org.eclipse.esmf.samm:unit:2.2.0#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:io.catenax.industry_core.single_level_bom_as_built:5.0.0#> .
+@prefix ext-bpn: <urn:samm:io.catenax.shared.business_partner_number:4.0.0#> .
+@prefix ext-ic: <urn:samm:io.catenax.shared.industry_core.common:2.0.0#> .
+@prefix ext-quantity: <urn:samm:io.catenax.shared.quantity:3.0.0#> .
+
+:SingleLevelBomAsBuilt a samm:Aspect ;
+   samm:preferredName "single level bill of material as built"@en ;
+   samm:description "The single-level bill of material represents one sub-level of an assembly and does not include any lower-level subassemblies. The as-built lifecycle references all child items as manufactured by the manufacturer, referencing child items in an as-built lifecycle themselves (e.g. serial parts or batches) unless parts can only be tracked by a part ID on a type level. If it is unclear which item was built into the parent item, all potential parts must be listed."@en ;
+   samm:properties ( :childItems ext-ic:globalAssetId ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+:childItems a samm:Property ;
+   samm:preferredName "child items"@en ;
+   samm:description "Set of child items of which the given parent item was assembled (one structural level down)."@en ;
+   samm:characteristic :SetOfChildItemsCharacteristic .
+
+:SetOfChildItemsCharacteristic a samm-c:Set ;
+   samm:preferredName "set of child items"@en ;
+   samm:description "Set of child items the parent item was assembled from (one structural level down)."@en ;
+   samm:dataType :ChildData .
+
+:ChildData a samm:Entity ;
+   samm:preferredName "child data"@en ;
+   samm:description "Global asset ID and metadata of the assembled child item."@en ;
+   samm:properties ( :quantity :hasAlternatives [ samm:property ext-ic:lastModifiedOn; samm:optional true ] ext-ic:createdOn ext-ic:globalAssetId :businessPartner ) .
+
+:quantity a samm:Property ;
+   samm:preferredName "quantity"@en ;
+   samm:description "Quantity of which the child item is assembled into the parent item. In general it is 1 for serialized parts."@en ;
+   samm:characteristic ext-quantity:ItemQuantityCharacteristic .
+
+:hasAlternatives a samm:Property ;
+   samm:preferredName "has alternatives"@en ;
+   samm:description "Expresses whether the part is definitely built-in or is one of several potential alternatives. False means this exact item is built-in; true means it is unknown whether this or an alternative item was built-in (for example when identical items from two suppliers are only tracked by customer part ID during assembly)."@en ;
+   samm:characteristic samm-c:Boolean ;
+   samm:exampleValue false .
+
+:businessPartner a samm:Property ;
+   samm:preferredName "business partner"@en ;
+   samm:description "The Business Partner Number Legal Entity (BPNL) of the supplier providing the child item."@en ;
+   samm:see <https://catenax-ev.github.io/docs/standards/CX-0010-BusinessPartnerNumber> ;
+   samm:characteristic ext-bpn:BpnlCharacteristic ;
+   samm:exampleValue "BPNL50096894ANXY" .

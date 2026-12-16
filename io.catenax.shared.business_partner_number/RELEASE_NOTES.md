@@ -2,6 +2,13 @@
 
 All notable changes to this model will be documented in this file.
 
+## [4.0.0] 2026-12-16
+
+### Changed
+
+- Tightened all BPN regular expressions (`BpnlCharacteristic`, `BpnsCharacteristic`, `BpnaCharacteristic`, `AnyBpnCharacteristic`, `BpnsOrBpnaCharacteristic`) from `[a-zA-Z0-9]` to uppercase-only `[A-Z0-9]` per CX-0010.
+- Fixed typo in `BpnsCharacteristic` preferredName.
+
 ## [3.0.0] 26.09
 
 ### Added

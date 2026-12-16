@@ -1,0 +1,300 @@
+---
+openapi: 3.0.3
+info:
+  title: Connect to Parent Batch Notification
+  version: v4
+  x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToParentBatchNotification"
+servers:
+- url: catenax.io/api/v4
+  variables:
+    api-version:
+      default: v4
+paths:
+  /{tenant-id}/connect-to-parent-batch-notification:
+    get:
+      tags:
+      - ConnectToParentBatchNotification
+      operationId: getConnectToParentBatchNotification
+      parameters:
+      - name: tenant-id
+        in: path
+        description: The ID of the tenant owning the requested Twin.
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          $ref: "#/components/responses/ConnectToParentBatchNotification"
+        "400":
+          $ref: "#/components/responses/ClientError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          $ref: "#/components/schemas/Error"
+    Error:
+      type: object
+      required:
+      - details
+      properties:
+        message:
+          type: string
+          minLength: 1
+        path:
+          type: string
+          minLength: 1
+        details:
+          type: object
+          minLength: 1
+          additionalProperties:
+            type: object
+        code:
+          type: string
+          nullable: true
+    UuidTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.uuid:2.2.0#UuidTrait"
+      description: Matches any RFC 9562 UUID in 8-4-4-4-12 hexadecimal form regardless
+        of UUID version.
+      pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    DidUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#DidUriTrait"
+      description: Matches W3C DID syntax did:<method-name>:<method-specific-id> across
+        all DID methods.
+      pattern: "^did:[a-z0-9]+:(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+(?::(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+)*$"
+    SpecVersionTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#SpecVersionTrait"
+      description: Matches exact CloudEvents specification version 1.0.
+      pattern: ^1\.0$
+    ConnectToParentBatchTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToParentBatchTypeTrait"
+      description: Restricts the CloudEvents type attribute to net.catena-x.digitaltwinevents.ConnectToParentBatch.v4.
+      pattern: ^net\.catena-x\.digitaltwinevents\.ConnectToParentBatch\.v4$
+    BpnlUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#BpnlUriTrait"
+      description: Matches a Catena-X Legal Entity BPNL in URI form.
+      pattern: "^urn:bpn:BPNL[A-Z0-9]{12}$"
+    Timestamp:
+      type: string
+      pattern: "-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\\
+        .[0-9]+)?|(24:00:00(\\.0+)?))(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?"
+      x-samm-aspect-model-urn: "urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#Timestamp"
+      description: Describes a Property which contains the date and time with an optional
+        timezone.
+    JsonDataContentTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#JsonDataContentTypeTrait"
+      description: Matches the exact application/json media type.
+      pattern: ^application/json$
+    ConnectToParentBatchDataschemaTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToParentBatchDataschemaTrait"
+      description: Restricts dataschema to the Connect to Parent Batch Notification
+        4.0.0 JSON Schema URI.
+      pattern: ^https://raw\.githubusercontent\.com/eclipse-tractusx/sldt-semantic-models/main/io\.catenax\.digital_twin_events/4\.0\.0/gen/ConnectToParentBatchNotification-schema\.json$
+    InformationTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#InformationTrait"
+      description: Trait restricting the notification information text to a maximum
+        length of 1000 characters.
+      maxLength: 1000
+    BpnlCharacteristic:
+      type: string
+      description: The provided regular expression ensures that the Business Partner
+        Number Legal Entity (BPNL) is composed of prefix 'BPNL' followed by 12 uppercase
+        alphanumeric characters.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.business_partner_number:4.0.0#BpnlCharacteristic"
+      pattern: "^BPNL[A-Z0-9]{12}$"
+    Text:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#Text"
+      description: "Describes a Property which contains plain text. This is intended\
+        \ exclusively for human readable strings, not for identifiers, measurement\
+        \ values, etc."
+    UuidUrnTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.uuid:2.2.0#UuidUrnTrait"
+      description: "Matches any RFC 9562 UUID in 8-4-4-4-12 hexadecimal form regardless\
+        \ of UUID version, optionally prefixed by urn:uuid:."
+      pattern: "(^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)|(^urn:uuid:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)"
+    ConnectToParentBatchData:
+      description: Business payload for a single child batch to be connected to a
+        parent digital twin.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToParentBatchData"
+      type: object
+      properties:
+        information:
+          description: Optional human-readable information describing an Industry
+            Core event or notification.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#information"
+          allOf:
+          - $ref: "#/components/schemas/InformationTrait"
+        manufacturerId:
+          description: "Business Partner Number Legal Entity (BPNL) of the manufacturer\
+            \ of the batch, identifying the company's main legal entry."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#batchManufacturerId"
+          allOf:
+          - $ref: "#/components/schemas/BpnlCharacteristic"
+        manufacturerPartId:
+          description: Part ID as assigned by the manufacturer of the part. The Part
+            ID identifies the part (as designed) in the manufacturer's dataspace.
+            The Part ID does not reference a specific instance of a part and thus
+            should not be confused with the serial number or batch number.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#manufacturerPartId"
+          allOf:
+          - $ref: "#/components/schemas/Text"
+        customerPartId:
+          description: Part ID as assigned by the customer of the part. The customer
+            Part ID identifies the part (as designed) in the customer's dataspace.
+            The Part ID does not reference a specific instance of a part and thus
+            should not be confused with the serial number or any other instance IDs.
+            If no specific part ID exists a part family ID may be substituted for
+            it.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#customerPartId"
+          allOf:
+          - $ref: "#/components/schemas/Text"
+        globalAssetId:
+          description: The fully anonymous ID in the dataspace of the part.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#globalAssetId"
+          allOf:
+          - $ref: "#/components/schemas/UuidUrnTrait"
+        batchId:
+          description: Batch identifier assigned by the manufacturer.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#batchId"
+          allOf:
+          - $ref: "#/components/schemas/Text"
+      required:
+      - manufacturerId
+      - manufacturerPartId
+      - globalAssetId
+      - batchId
+    ConnectToParentBatchDataCharacteristic:
+      description: Characteristic referencing the Connect to Parent Batch payload
+        entity.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToParentBatchDataCharacteristic"
+      type: object
+      allOf:
+      - $ref: "#/components/schemas/ConnectToParentBatchData"
+    ConnectToParentBatchNotification:
+      description: Single-item CloudEvent notification for Unique ID Push to connect
+        a child batch digital twin with its parent digital twin (bottom-up notification)
+        as specified in Catena-X standard CX-0151. Multiple notifications can be sent
+        together using HTTP Content-Type application/cloudevents-batch+json.
+      type: object
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#ConnectToParentBatchNotification"
+      properties:
+        id:
+          description: "Unique identifier for the event (RFC 9562 UUID, version-agnostic).\
+            \ The emitter MUST ensure that source + id is unique for each distinct\
+            \ event, and receivers MUST treat it as an opaque identifier without assuming\
+            \ a specific UUID version."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#id"
+          allOf:
+          - $ref: "#/components/schemas/UuidTrait"
+        source:
+          description: The W3C Decentralized Identifier (DID) of the Event Emitter
+            as a URI-reference (supporting any DID method such as did:web or did:key).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#source"
+          allOf:
+          - $ref: "#/components/schemas/DidUriTrait"
+        specversion:
+          description: CloudEvents specification version. MUST be 1.0.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#specversion"
+          allOf:
+          - $ref: "#/components/schemas/SpecVersionTrait"
+        type:
+          description: Hard-pinned CloudEvents event type identifier for Connect to
+            Parent Batch v4 notifications.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#connectToParentBatchType"
+          allOf:
+          - $ref: "#/components/schemas/ConnectToParentBatchTypeTrait"
+        sourcebpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the Event
+            Emitter in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#sourcebpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        targetbpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the intended
+            Recipient in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#targetbpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        time:
+          description: RFC 3339 timestamp of when the event occurred.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#time"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+        datacontenttype:
+          description: "Media type of the data payload pinned to application/json\
+            \ (RFC 2046). Optional, but RECOMMENDED to be specified whenever data\
+            \ is set; defaults to application/json if omitted."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#jsonDataContentType"
+          allOf:
+          - $ref: "#/components/schemas/JsonDataContentTypeTrait"
+        dataschema:
+          description: Mandatory hard-pinned URI of the Connect to Parent Batch Notification
+            v4 JSON Schema.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#connectToParentBatchDataschema"
+          allOf:
+          - $ref: "#/components/schemas/ConnectToParentBatchDataschemaTrait"
+        data:
+          description: Mandatory domain-specific payload for net.catena-x.digitaltwinevents.ConnectToParentBatch.v4.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#connectToParentBatchData"
+          allOf:
+          - $ref: "#/components/schemas/ConnectToParentBatchDataCharacteristic"
+      required:
+      - id
+      - source
+      - specversion
+      - type
+      - sourcebpnl
+      - targetbpnl
+      - time
+      - dataschema
+      - data
+  responses:
+    Unauthorized:
+      description: The requesting user or client is not authenticated.
+    Forbidden:
+      description: The requesting user or client is not authorized to access resources.
+    NotFoundError:
+      description: The requested resource has not been found.
+    ClientError:
+      description: Payload or user input is invalid. See error details in the payload
+        for more information.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ConnectToParentBatchNotification:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ConnectToParentBatchNotification"
+      description: The request was successful.
+  requestBodies:
+    ConnectToParentBatchNotification:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ConnectToParentBatchNotification"
+      required: true

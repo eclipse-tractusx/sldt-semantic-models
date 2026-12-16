@@ -1,0 +1,266 @@
+---
+openapi: 3.0.3
+info:
+  title: Submodel Deleted Notification
+  version: v4
+  x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#SubmodelDeletedNotification"
+servers:
+- url: catenax.io/api/v4
+  variables:
+    api-version:
+      default: v4
+paths:
+  /{tenant-id}/submodel-deleted-notification:
+    get:
+      tags:
+      - SubmodelDeletedNotification
+      operationId: getSubmodelDeletedNotification
+      parameters:
+      - name: tenant-id
+        in: path
+        description: The ID of the tenant owning the requested Twin.
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          $ref: "#/components/responses/SubmodelDeletedNotification"
+        "400":
+          $ref: "#/components/responses/ClientError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          $ref: "#/components/schemas/Error"
+    Error:
+      type: object
+      required:
+      - details
+      properties:
+        message:
+          type: string
+          minLength: 1
+        path:
+          type: string
+          minLength: 1
+        details:
+          type: object
+          minLength: 1
+          additionalProperties:
+            type: object
+        code:
+          type: string
+          nullable: true
+    UuidTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.uuid:2.2.0#UuidTrait"
+      description: Matches any RFC 9562 UUID in 8-4-4-4-12 hexadecimal form regardless
+        of UUID version.
+      pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    DidUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#DidUriTrait"
+      description: Matches W3C DID syntax did:<method-name>:<method-specific-id> across
+        all DID methods.
+      pattern: "^did:[a-z0-9]+:(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+(?::(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})+)*$"
+    SpecVersionTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#SpecVersionTrait"
+      description: Matches exact CloudEvents specification version 1.0.
+      pattern: ^1\.0$
+    SubmodelDeletedTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#SubmodelDeletedTypeTrait"
+      description: Restricts the CloudEvents type attribute to net.catena-x.digitaltwinevents.SubmodelDeleted.v4.
+      pattern: ^net\.catena-x\.digitaltwinevents\.SubmodelDeleted\.v4$
+    BpnlUriTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#BpnlUriTrait"
+      description: Matches a Catena-X Legal Entity BPNL in URI form.
+      pattern: "^urn:bpn:BPNL[A-Z0-9]{12}$"
+    Timestamp:
+      type: string
+      pattern: "-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\\
+        .[0-9]+)?|(24:00:00(\\.0+)?))(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?"
+      x-samm-aspect-model-urn: "urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#Timestamp"
+      description: Describes a Property which contains the date and time with an optional
+        timezone.
+    JsonDataContentTypeTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#JsonDataContentTypeTrait"
+      description: Matches the exact application/json media type.
+      pattern: ^application/json$
+    SubmodelDeletedDataschemaTrait:
+      type: string
+      format: uri
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#SubmodelDeletedDataschemaTrait"
+      description: Restricts dataschema to the Submodel Deleted Notification 4.0.0
+        JSON Schema URI.
+      pattern: ^https://raw\.githubusercontent\.com/eclipse-tractusx/sldt-semantic-models/main/io\.catenax\.digital_twin_events/4\.0\.0/gen/SubmodelDeletedNotification-schema\.json$
+    UuidUrnTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.uuid:2.2.0#UuidUrnTrait"
+      description: "Matches any RFC 9562 UUID in 8-4-4-4-12 hexadecimal form regardless\
+        \ of UUID version, optionally prefixed by urn:uuid:."
+      pattern: "(^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)|(^urn:uuid:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)"
+    SubmodelDeletedSemanticIdTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#SubmodelDeletedSemanticIdTrait"
+      description: Trait restricting the deleted submodel semantic identifier to a
+        maximum length of 2048 characters.
+      maxLength: 2048
+    InformationTrait:
+      type: string
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#InformationTrait"
+      description: Trait restricting the notification information text to a maximum
+        length of 1000 characters.
+      maxLength: 1000
+    SubmodelDeletedData:
+      description: Business payload describing a single deleted submodel belonging
+        to a digital twin.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#SubmodelDeletedData"
+      type: object
+      properties:
+        globalAssetId:
+          description: The fully anonymous ID in the dataspace of the part.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#globalAssetId"
+          allOf:
+          - $ref: "#/components/schemas/UuidUrnTrait"
+        submodelSemanticId:
+          description: "Semantic identifier (such as a SAMM URN, IDTA IRI, or ECLASS\
+            \ IRDI) of the submodel that was deleted."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#submodelDeletedSemanticId"
+          allOf:
+          - $ref: "#/components/schemas/SubmodelDeletedSemanticIdTrait"
+        information:
+          description: Optional human-readable information describing an Industry
+            Core event or notification.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.industry_core.common:2.0.0#information"
+          allOf:
+          - $ref: "#/components/schemas/InformationTrait"
+      required:
+      - globalAssetId
+      - submodelSemanticId
+    SubmodelDeletedDataCharacteristic:
+      description: Characteristic referencing the Submodel Deleted payload entity.
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#SubmodelDeletedDataCharacteristic"
+      type: object
+      allOf:
+      - $ref: "#/components/schemas/SubmodelDeletedData"
+    SubmodelDeletedNotification:
+      description: Single-event CloudEvent notification sent when a submodel of a
+        digital twin was deleted as specified in Catena-X standard CX-0151. Multiple
+        notifications can be sent together using HTTP Content-Type application/cloudevents-batch+json.
+      type: object
+      x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#SubmodelDeletedNotification"
+      properties:
+        id:
+          description: "Unique identifier for the event (RFC 9562 UUID, version-agnostic).\
+            \ The emitter MUST ensure that source + id is unique for each distinct\
+            \ event, and receivers MUST treat it as an opaque identifier without assuming\
+            \ a specific UUID version."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#id"
+          allOf:
+          - $ref: "#/components/schemas/UuidTrait"
+        source:
+          description: The W3C Decentralized Identifier (DID) of the Event Emitter
+            as a URI-reference (supporting any DID method such as did:web or did:key).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#source"
+          allOf:
+          - $ref: "#/components/schemas/DidUriTrait"
+        specversion:
+          description: CloudEvents specification version. MUST be 1.0.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#specversion"
+          allOf:
+          - $ref: "#/components/schemas/SpecVersionTrait"
+        type:
+          description: Hard-pinned CloudEvents event type identifier for Submodel
+            Deleted v4 notifications.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#submodelDeletedType"
+          allOf:
+          - $ref: "#/components/schemas/SubmodelDeletedTypeTrait"
+        sourcebpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the Event
+            Emitter in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#sourcebpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        targetbpnl:
+          description: The Business Partner Number Legal Entity (BPNL) of the intended
+            Recipient in URI form (urn:bpn:<BPNL>).
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#targetbpnl"
+          allOf:
+          - $ref: "#/components/schemas/BpnlUriTrait"
+        time:
+          description: RFC 3339 timestamp of when the event occurred.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#time"
+          allOf:
+          - $ref: "#/components/schemas/Timestamp"
+        datacontenttype:
+          description: "Media type of the data payload pinned to application/json\
+            \ (RFC 2046). Optional, but RECOMMENDED to be specified whenever data\
+            \ is set; defaults to application/json if omitted."
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.shared.cloudevents:1.0.0#jsonDataContentType"
+          allOf:
+          - $ref: "#/components/schemas/JsonDataContentTypeTrait"
+        dataschema:
+          description: Mandatory hard-pinned URI of the Submodel Deleted Notification
+            v4 JSON Schema.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#submodelDeletedDataschema"
+          allOf:
+          - $ref: "#/components/schemas/SubmodelDeletedDataschemaTrait"
+        data:
+          description: Mandatory domain-specific payload for net.catena-x.digitaltwinevents.SubmodelDeleted.v4.
+          x-samm-aspect-model-urn: "urn:samm:io.catenax.digital_twin_events:4.0.0#submodelDeletedData"
+          allOf:
+          - $ref: "#/components/schemas/SubmodelDeletedDataCharacteristic"
+      required:
+      - id
+      - source
+      - specversion
+      - type
+      - sourcebpnl
+      - targetbpnl
+      - time
+      - dataschema
+      - data
+  responses:
+    Unauthorized:
+      description: The requesting user or client is not authenticated.
+    Forbidden:
+      description: The requesting user or client is not authorized to access resources.
+    NotFoundError:
+      description: The requested resource has not been found.
+    ClientError:
+      description: Payload or user input is invalid. See error details in the payload
+        for more information.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    SubmodelDeletedNotification:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/SubmodelDeletedNotification"
+      description: The request was successful.
+  requestBodies:
+    SubmodelDeletedNotification:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/SubmodelDeletedNotification"
+      required: true

@@ -1,0 +1,100 @@
+#######################################################################
+# Copyright (c) 2023 Contributors to the Eclipse Foundation
+# Copyright (c) 2026 Volkswagen AG
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+# License for the specific language governing permissions and limitations
+# under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#######################################################################
+
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.2.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#> .
+@prefix samm-e: <urn:samm:org.eclipse.esmf.samm:entity:2.2.0#> .
+@prefix unit: <urn:samm:org.eclipse.esmf.samm:unit:2.2.0#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:io.catenax.digital_twin_events:4.0.0#> .
+@prefix ce: <urn:samm:io.catenax.shared.cloudevents:1.0.0#> .
+@prefix ext-ic: <urn:samm:io.catenax.shared.industry_core.common:2.0.0#> .
+@prefix ext-asbuilt: <urn:samm:io.catenax.industry_core.single_level_usage_as_built:5.0.0#> .
+
+:ConnectToChildAsBuiltNotification a samm:Aspect ;
+   samm:preferredName "Connect to Child As Built Notification"@en ;
+   samm:description "Single-item CloudEvent notification for Unique ID Push to connect a digital twin with its as-built child digital twin (top-down notification) as specified in Catena-X standard CX-0151. Multiple notifications can be sent together using HTTP Content-Type application/cloudevents-batch+json."@en ;
+   samm:see <https://catenax-ev.github.io/docs/standards/CX-0151-IndustryCoreBasics>, <https://github.com/cloudevents/spec/blob/v1.0/spec.md> ;
+   samm:properties (
+      ce:id
+      ce:source
+      ce:specversion
+      [ samm:property :connectToChildAsBuiltType ; samm:payloadName "type" ]
+      ce:sourcebpnl
+      ce:targetbpnl
+      ce:time
+      [ samm:property ce:jsonDataContentType ; samm:optional true ; samm:payloadName "datacontenttype" ]
+      [ samm:property :connectToChildAsBuiltDataschema ; samm:payloadName "dataschema" ]
+      [ samm:property :connectToChildAsBuiltData ; samm:payloadName "data" ]
+   ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+:connectToChildAsBuiltType a samm:Property ;
+   samm:preferredName "Connect to Child As Built Type"@en ;
+   samm:description "Hard-pinned CloudEvents event type identifier for Connect to Child As Built v4 notifications."@en ;
+   samm:characteristic :ConnectToChildAsBuiltTypeTrait ;
+   samm:exampleValue "net.catena-x.digitaltwinevents.ConnectToChildAsBuilt.v4" .
+
+:ConnectToChildAsBuiltTypeTrait a samm-c:Trait ;
+   samm:preferredName "Connect to Child As Built Type Trait"@en ;
+   samm:description "Restricts the CloudEvents type attribute to net.catena-x.digitaltwinevents.ConnectToChildAsBuilt.v4."@en ;
+   samm-c:baseCharacteristic ce:StringCharacteristic ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^net\\.catena-x\\.digitaltwinevents\\.ConnectToChildAsBuilt\\.v4$" ;
+   ] .
+
+:connectToChildAsBuiltDataschema a samm:Property ;
+   samm:preferredName "Connect to Child As Built Data Schema"@en ;
+   samm:description "Mandatory hard-pinned URI of the Connect to Child As Built Notification v4 JSON Schema."@en ;
+   samm:see <https://www.rfc-editor.org/rfc/rfc3986> ;
+   samm:characteristic :ConnectToChildAsBuiltDataschemaTrait ;
+   samm:exampleValue "https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.digital_twin_events/4.0.0/gen/ConnectToChildAsBuiltNotification-schema.json"^^xsd:anyURI .
+
+:ConnectToChildAsBuiltDataschemaTrait a samm-c:Trait ;
+   samm:preferredName "Connect to Child As Built Data Schema Trait"@en ;
+   samm:description "Restricts dataschema to the Connect to Child As Built Notification 4.0.0 JSON Schema URI."@en ;
+   samm-c:baseCharacteristic samm-c:ResourcePath ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^https://raw\\.githubusercontent\\.com/eclipse-tractusx/sldt-semantic-models/main/io\\.catenax\\.digital_twin_events/4\\.0\\.0/gen/ConnectToChildAsBuiltNotification-schema\\.json$" ;
+   ] .
+
+:connectToChildAsBuiltData a samm:Property ;
+   samm:preferredName "Connect to Child As Built Data"@en ;
+   samm:description "Mandatory domain-specific payload for net.catena-x.digitaltwinevents.ConnectToChildAsBuilt.v4."@en ;
+   samm:characteristic :ConnectToChildAsBuiltDataCharacteristic .
+
+:ConnectToChildAsBuiltDataCharacteristic a samm-c:SingleEntity ;
+   samm:preferredName "Connect to Child As Built Data Characteristic"@en ;
+   samm:description "Characteristic referencing the as-built Connect to Child payload entity."@en ;
+   samm:dataType :ConnectToChildAsBuiltData .
+
+:ConnectToChildAsBuiltData a samm:Entity ;
+   samm:preferredName "Connect to Child As Built Data"@en ;
+   samm:description "Business payload for a single as-built child part instance, carrying optional free-text information, the child global asset ID, and its parentItems from Industry Core SingleLevelUsageAsBuilt 5.0.0."@en ;
+   samm:properties (
+      [ samm:property ext-ic:information ; samm:optional true ]
+      ext-ic:globalAssetId
+      ext-asbuilt:parentItems
+   ) .
