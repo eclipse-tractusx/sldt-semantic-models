@@ -1,0 +1,117 @@
+#######################################################################
+# Copyright (c) 2026 Catena-X Automotive Network e.V.
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This work is made available under the terms of the
+# Creative Commons Attribution 4.0 International (CC-BY-4.0) license,
+# which is available at
+# https://creativecommons.org/licenses/by/4.0/legalcode.
+#
+# SPDX-License-Identifier: CC-BY-4.0
+#######################################################################
+
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.1.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.1.0#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:io.catenax.industry_core.part_type:2.1.0#> .
+@prefix ext-information: <urn:samm:io.catenax.shared.industry_core.regulatory_information:1.0.0#> .
+
+:RegulatoryInformation a samm:Aspect ;
+   samm:preferredName "Regulatory Information"@en ;
+   samm:description "regulatory information of a part type regarding safe use instructions, REACH and the SCIP database"@en ;
+   samm:properties ( :safeUseInstructions ext-information:reach :scip ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+:safeUseInstructions a samm:Property ;
+   samm:preferredName "safe use instructions"@en ;
+   samm:description "guidance and precautions for the safe handling, use, storage and disposal of the part to minimize risks to people, property and the environment"@en ;
+   samm:characteristic :SafeUseInstructionsSet .
+
+:scip a samm:Property ;
+   samm:preferredName "SCIP"@en ;
+   samm:description "information about the part in the SCIP database for Substances of Concern In articles as such or in complex objects (Products)"@en ;
+   samm:see <https://echa.europa.eu/scip> ;
+   samm:characteristic :ScipSingleEntity .
+
+:SafeUseInstructionsSet a samm-c:Set ;
+   samm:preferredName "safe use instructions set"@en ;
+   samm:description "set of safe use instructions"@en ;
+   samm:dataType :SafeUseInstructionsEntity .
+
+:ScipSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "SCIP characteristic"@en ;
+   samm:description "characteristic for SCIP related information"@en ;
+   samm:dataType :ScipEntity .
+
+:SafeUseInstructionsEntity a samm:Entity ;
+   samm:preferredName "safe use instruction entity"@en ;
+   samm:description "encapsulates a safe use instruction and whether compliance with it is required"@en ;
+   samm:properties ( :instructionText :isRequired ) .
+
+:ScipEntity a samm:Entity ;
+   samm:preferredName "SCIP entity"@en ;
+   samm:description "encapsulates SCIP related information"@en ;
+   samm:properties ( :euMarketEntry :scipNumber ) .
+
+:instructionText a samm:Property ;
+   samm:preferredName "instruction text"@en ;
+   samm:description "provides the actual guidance, precaution, or recommendation that should be followed to ensure the safe use, handling, storage, or disposal of the part"@en ;
+   samm:characteristic :InstructionTextTrait ;
+   samm:exampleValue "Be careful!" .
+
+:isRequired a samm:Property ;
+   samm:preferredName "is required"@en ;
+   samm:description "indicates whether compliance with the associated safety instruction is mandatory or optional"@en ;
+   samm:characteristic samm-c:Boolean ;
+   samm:exampleValue true .
+
+:euMarketEntry a samm:Property ;
+   samm:preferredName "EU market entry"@en ;
+   samm:description "indicates whether the article or complex object is produced in the European Union, imported into it, or both, which determines the obligation to submit a SCIP notification"@en ;
+   samm:characteristic :EuMarketEntryState ;
+   samm:exampleValue "Produced" .
+
+:scipNumber a samm:Property ;
+   samm:preferredName "SCIP number"@en ;
+   samm:description "specifies the unique SCIP notification number assigned by the European Chemicals Agency (ECHA) to a successfully submitted SCIP dossier for the article or complex object"@en ;
+   samm:characteristic :ScipNumberTrait ;
+   samm:exampleValue "4d8c1a2e-7f3b-4c9a-9e21-6b5f0d3a8c17" .
+
+:InstructionTextTrait a samm-c:Trait ;
+   samm:preferredName "instruction text trait"@en ;
+   samm:description "instruction text restricted to a maximum of 10000 characters"@en ;
+   samm-c:baseCharacteristic samm-c:Text ;
+   samm-c:constraint :InstructionLengthConstraint .
+
+:EuMarketEntryState a samm-c:State ;
+   samm:preferredName "EU market entry state"@en ;
+   samm:description "Produced: produced in the EU; Imported: imported into the EU; ProducedAndImported: both produced in and imported into the EU; NoData: no information available"@en ;
+   samm:dataType xsd:string ;
+   samm-c:defaultValue "NoData" ;
+   samm-c:values ( "Produced" "Imported" "ProducedAndImported" "NoData" ) .
+
+:ScipNumberTrait a samm-c:Trait ;
+   samm:preferredName "SCIP number trait"@en ;
+   samm:description "SCIP number restricted to the format of a UUID"@en ;
+   samm-c:baseCharacteristic :ScipNumber ;
+   samm-c:constraint :ScipNumberConstraint .
+
+:InstructionLengthConstraint a samm-c:LengthConstraint ;
+   samm:preferredName "instruction length constraint"@en ;
+   samm:description "restricts the instruction text to a maximum of 10000 characters"@en ;
+   samm-c:maxValue "10000"^^xsd:nonNegativeInteger .
+
+:ScipNumber a samm-c:Code ;
+   samm:preferredName "SCIP number characteristic"@en ;
+   samm:description "identifier of a SCIP notification"@en ;
+   samm:dataType xsd:string .
+
+:ScipNumberConstraint a samm-c:RegularExpressionConstraint ;
+   samm:preferredName "SCIP number constraint"@en ;
+   samm:description "restricts the SCIP number to the format of a UUID (8-4-4-4-12 hexadecimal digits)"@en ;
+   samm:value "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$" .
+
