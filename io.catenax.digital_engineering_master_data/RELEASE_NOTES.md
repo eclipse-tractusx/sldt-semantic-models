@@ -9,6 +9,7 @@ All notable changes to this model will be documented in this file.
 - updated the imported shared model `io.catenax.shared.uuid` from the deprecated version 2.0.0 to 2.1.0
 - added missing descriptions (`EngineeringCharacteristic`, `MechanicsDataCharacteristic`, `WeightToleranceTrait`) and missing example values (`homologationApprovalNumber`, `noteProperty`, `thermalExpansionCoefficient`) to meet the MS2 criteria
 - renamed the custom unit `perKelvin` to `PerKelvin` to meet the MS2 naming criteria (no change to the payload)
+- changed the preferred name of the property `versionNumber` from "VersionNumber" to "Version Number" to meet the MS2 criteria (no change to the payload)
 
 ### Removed
 n/a
