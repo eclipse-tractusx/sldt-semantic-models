@@ -1,0 +1,130 @@
+#######################################################################
+# Copyright (c) 2026 Catena-X Automotive Network e.V.
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This work is made available under the terms of the
+# Creative Commons Attribution 4.0 International (CC-BY-4.0) license,
+# which is available at
+# https://creativecommons.org/licenses/by/4.0/legalcode.
+#
+# SPDX-License-Identifier: CC-BY-4.0
+#######################################################################
+
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.1.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.1.0#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:io.catenax.shared.industry_core.regulatory_information:1.0.0#> .
+
+:reach a samm:Property ;
+   samm:preferredName "REACH"@en ;
+   samm:description "encapsulates properties related to the REACH regulation (Registration, Evaluation, Authorisation and Restriction of Chemicals)"@en ;
+   samm:see <https://eur-lex.europa.eu/eli/reg/2006/1907/oj> ;
+   samm:characteristic :ReachRegulationSingleEntity .
+
+:ReachRegulationSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "REACH regulation characteristic"@en ;
+   samm:description "characteristic for REACH related regulatory information"@en ;
+   samm:dataType :ReachMaterialRegulationEntity .
+
+:ReachMaterialRegulationEntity a samm:Entity ;
+   samm:preferredName "REACH regulation entity"@en ;
+   samm:description "encapsulates REACH related regulatory information of an asset"@en ;
+   samm:properties ( :eeaProduced :stillInProduction :regulationId [ samm:property :regulationVersion; samm:optional true ] ) .
+
+:eeaProduced a samm:Property ;
+   samm:preferredName "EEA produced"@en ;
+   samm:description "describes if the asset was produced in the European Economic Area (EEA)"@en ;
+   samm:characteristic :YesNoUnknownState ;
+   samm:exampleValue "Yes" .
+
+:stillInProduction a samm:Property ;
+   samm:preferredName "still in production"@en ;
+   samm:description "indicator if the asset is still in production"@en ;
+   samm:characteristic :YesNoUnknownState ;
+   samm:exampleValue "Yes" .
+
+:regulationId a samm:Property ;
+   samm:preferredName "regulation identifier"@en ;
+   samm:description "identifier of the regulation entry, given as a nine-digit numerical string"@en ;
+   samm:characteristic :RegulationIdTrait ;
+   samm:exampleValue "122345678" .
+
+:regulationVersion a samm:Property ;
+   samm:preferredName "regulation version"@en ;
+   samm:description "version of the regulation entry, given as a four-digit numerical string"@en ;
+   samm:characteristic :RegulationVersionTrait ;
+   samm:exampleValue "2024" .
+
+:YesNoUnknownState a samm-c:State ;
+   samm:preferredName "yes no unknown state"@en ;
+   samm:description "state indicating whether a statement applies (Yes), does not apply (No) or is not known (Unknown)"@en ;
+   samm:dataType xsd:string ;
+   samm-c:defaultValue "Unknown" ;
+   samm-c:values ( "Yes" "No" "Unknown" ) .
+
+:RegulationIdTrait a samm-c:Trait ;
+   samm:preferredName "regulation identifier trait"@en ;
+   samm:description "regulation identifier restricted to nine digits"@en ;
+   samm-c:baseCharacteristic :IdCharacteristic ;
+   samm-c:constraint :N9Constraint .
+
+:RegulationVersionTrait a samm-c:Trait ;
+   samm:preferredName "regulation version trait"@en ;
+   samm:description "regulation version restricted to four digits"@en ;
+   samm-c:baseCharacteristic :VersionCode ;
+   samm-c:constraint :N4Constraint .
+
+:IdCharacteristic a samm-c:Code ;
+   samm:preferredName "identifier characteristic"@en ;
+   samm:description "alphanumeric code identifying a regulation entry"@en ;
+   samm:dataType xsd:string .
+
+:N9Constraint a samm-c:RegularExpressionConstraint ;
+   samm:preferredName "N9 Constraint"@en ;
+   samm:description "regex for a 9 digit numerical string"@en ;
+   samm:value "^\\d{9}$" .
+
+:VersionCode a samm-c:Code ;
+   samm:preferredName "version code"@en ;
+   samm:description "alphanumeric code identifying the version of a regulation entry"@en ;
+   samm:dataType xsd:string .
+
+:N4Constraint a samm-c:RegularExpressionConstraint ;
+   samm:preferredName "N4Constraint"@en ;
+   samm:description "regex for a 4 digit numerical string"@en ;
+   samm:value "^\\d{4}$" .
+
+:mccp a samm:Property ;
+   samm:preferredName "MCCP"@en ;
+   samm:description "encapsulates properties related to the regulation of medium-chain chlorinated paraffins (MCCP)"@en ;
+   samm:characteristic :MccpSingleEntity .
+
+:biocidal a samm:Property ;
+   samm:preferredName "biocidal"@en ;
+   samm:description "encapsulates properties related to the Biocidal Products Regulation"@en ;
+   samm:see <https://eur-lex.europa.eu/eli/reg/2012/528/oj> ;
+   samm:characteristic :BiocidalSingleEntity .
+
+:BiocidalEntity a samm:Entity ;
+   samm:preferredName "biocidal regulation entity"@en ;
+   samm:description "encapsulates regulatory information related to biocidal products"@en ;
+   samm:properties ( [ samm:property :regulationVersion; samm:optional true ] :regulationId :stillInProduction ) .
+
+:MccpEntity a samm:Entity ;
+   samm:preferredName "MCCP regulation entity"@en ;
+   samm:description "encapsulates regulatory information related to medium-chain chlorinated paraffins (MCCP)"@en ;
+   samm:properties ( :regulationVersion :regulationId ) .
+
+:MccpSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "MCCP regulation characteristic"@en ;
+   samm:description "characteristic for regulatory information related to medium-chain chlorinated paraffins (MCCP)"@en ;
+   samm:dataType :MccpEntity .
+
+:BiocidalSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "biocidal regulation characteristic"@en ;
+   samm:description "characteristic for regulatory information related to biocidal products"@en ;
+   samm:dataType :BiocidalEntity .
+

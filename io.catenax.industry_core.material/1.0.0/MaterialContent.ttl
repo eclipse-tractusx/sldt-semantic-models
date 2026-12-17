@@ -1,0 +1,173 @@
+#######################################################################
+# Copyright (c) 2026 Catena-X Automotive Network e.V.
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This work is made available under the terms of the
+# Creative Commons Attribution 4.0 International (CC-BY-4.0) license,
+# which is available at
+# https://creativecommons.org/licenses/by/4.0/legalcode.
+#
+# SPDX-License-Identifier: CC-BY-4.0
+#######################################################################
+
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.1.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.1.0#> .
+@prefix : <urn:samm:io.catenax.industry_core.material:1.0.0#> .
+@prefix ext-information: <urn:samm:io.catenax.shared.industry_core.regulatory_information:1.0.0#> .
+
+:MaterialContent a samm:Aspect ;
+   samm:preferredName "Material Content"@en ;
+   samm:description "captures the distribution of a material between inorganic or fossil-based content and bio-based content, typically expressed as proportions of the total composition"@en ;
+   samm:properties ( [ samm:property :inorganicOrFossilBased; samm:optional true ] [ samm:property :bioBased; samm:optional true ] ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+:inorganicOrFossilBased a samm:Property ;
+   samm:preferredName "inorganic or fossil based"@en ;
+   samm:description "represents the proportion of a material or product that originates from non-biogenic sources"@en ;
+   samm:characteristic :InorganicOrFossilBasedSingleEntity .
+
+:bioBased a samm:Property ;
+   samm:preferredName "bio based"@en ;
+   samm:description "indicates how much of a material comes from renewable biological sources"@en ;
+   samm:characteristic :BioBasedSingleEntity .
+
+:InorganicOrFossilBasedSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "inorganic or fossil-based characteristic"@en ;
+   samm:description "characteristic for the inorganic or fossil-based content of a material"@en ;
+   samm:dataType :InorganicOrFossilBasedEntity .
+
+:BioBasedSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "bio-based characteristic"@en ;
+   samm:description "characteristic for the bio-based content of a material"@en ;
+   samm:dataType :BioBasedEntity .
+
+:InorganicOrFossilBasedEntity a samm:Entity ;
+   samm:preferredName "inorganic or fossil-based entity"@en ;
+   samm:description "encapsulates the total, primary and recycled inorganic or fossil-based content of a material"@en ;
+   samm:properties ( :containsRecyclate [ samm:property :inorganicOrFossilBasedContent; samm:optional true ] :primaryInorganicOrFossilBasedContent :inorganicOrFossilBasedRecyclate ) .
+
+:BioBasedEntity a samm:Entity ;
+   samm:preferredName "bio-based entity"@en ;
+   samm:description "encapsulates the total, primary and secondary bio-based content of a material and its certificate"@en ;
+   samm:properties ( :primaryBioBasedMaterialContent :secondaryBioBasedMaterialContent :bioBasedContent :bioBasedCertificate ) .
+
+:containsRecyclate a samm:Property ;
+   samm:preferredName "contains recyclate"@en ;
+   samm:description "Defines if the material \ncontains recyclate. "@en ;
+   samm:characteristic ext-information:YesNoUnknownState ;
+   samm:exampleValue "Yes" .
+
+:inorganicOrFossilBasedContent a samm:Property ;
+   samm:preferredName "inorganic or fossil-based content"@en ;
+   samm:description "range (minimum and maximum) of the inorganic or fossil-based content of the material in percent"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:primaryInorganicOrFossilBasedContent a samm:Property ;
+   samm:preferredName "primary inorganic or fossil based content"@en ;
+   samm:description "range (minimum and maximum) of the primary, i.e. non-recycled, inorganic or fossil-based content in percent"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:inorganicOrFossilBasedRecyclate a samm:Property ;
+   samm:preferredName "Inorganic Or Fossil Based Recyclate"@en ;
+   samm:description "represents the proportion of a material or product that originates from recycled non-biogenic sources"@en ;
+   samm:characteristic :InorganicOrFossilBasedRecyclateSingleEntity .
+
+:primaryBioBasedMaterialContent a samm:Property ;
+   samm:preferredName "primary bio-based material content"@en ;
+   samm:description "range (minimum and maximum) of the primary bio-based content in percent"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:secondaryBioBasedMaterialContent a samm:Property ;
+   samm:preferredName "secondary bio-based material content"@en ;
+   samm:description "range (minimum and maximum) of the secondary bio-based content in percent"@en ;
+   samm:characteristic :RangeMassSingleEntity .
+
+:bioBasedContent a samm:Property ;
+   samm:preferredName "bio based content"@en ;
+   samm:description "range (minimum and maximum) of the bio-based content of the material in percent"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:bioBasedCertificate a samm:Property ;
+   samm:preferredName "bio-based certificate"@en ;
+   samm:description "certificate (identifier and name) verifying the bio-based content"@en ;
+   samm:characteristic :CertificateSingleEntity .
+
+:InorganicOrFossilBasedRecyclateSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "inorganic or fossil-based recyclate characteristic"@en ;
+   samm:description "characteristic for the recycled inorganic or fossil-based content of a material"@en ;
+   samm:dataType :InorganicOrFossilBasedRecyclateEntity .
+
+:InorganicOrFossilBasedRecyclateEntity a samm:Entity ;
+   samm:preferredName "inorganic or fossil-based recyclate entity"@en ;
+   samm:description "encapsulates the mechanically and the chemically recycled content of a material"@en ;
+   samm:properties ( :mechanicalRecyclate :chemicalRecyclate ) .
+
+:mechanicalRecyclate a samm:Property ;
+   samm:preferredName "Mechanical Recyclate"@en ;
+   samm:description "represents the proportion of a material or product that is derived from mechanically recycled material"@en ;
+   samm:characteristic :MechanicalRecyclateSingleEntity .
+
+:chemicalRecyclate a samm:Property ;
+   samm:preferredName "chemical recyclate"@en ;
+   samm:description "represents the proportion of a material or product that is derived from chemically recycled material"@en ;
+   samm:characteristic :ChemicalRecyclateSingleEntity .
+
+:MechanicalRecyclateSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "mechanical recyclate characteristic"@en ;
+   samm:description "characteristic for the mechanically recycled content of a material"@en ;
+   samm:dataType :MechanicalRecyclateEntity .
+
+:ChemicalRecyclateSingleEntity a samm-c:SingleEntity ;
+   samm:preferredName "chemical recyclate characteristic"@en ;
+   samm:description "characteristic for the chemically recycled content of a material"@en ;
+   samm:dataType :ChemicalRecyclateEntity .
+
+:MechanicalRecyclateEntity a samm:Entity ;
+   samm:preferredName "mechanical recyclate entity"@en ;
+   samm:description "encapsulates the total, pre-consumer and post-consumer mechanically recycled content"@en ;
+   samm:properties ( [ samm:property :mechanicalPreConsumerRecyclateContent; samm:optional true ] [ samm:property :mechanicalPostConsumerRecyclateContent; samm:optional true ] :mechanicalRecyclateContent ) .
+
+:ChemicalRecyclateEntity a samm:Entity ;
+   samm:preferredName "chemical recyclate entity"@en ;
+   samm:description "encapsulates the total, pre-consumer and post-consumer chemically recycled content and its certificate"@en ;
+   samm:properties ( :chemicalPostConsumerRecyclateContent :chemicalPreConsumerRecyclateContent :chemicalRecyclateContent :chemicalRecyclingCertificate ) .
+
+:mechanicalPreConsumerRecyclateContent a samm:Property ;
+   samm:preferredName "mechanical pre-consumer recyclate content"@en ;
+   samm:description "indicates how much of a material is made from mechanically recycled waste generated before reaching the end consumer"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:mechanicalPostConsumerRecyclateContent a samm:Property ;
+   samm:preferredName "mechanical post consumer recyclate content"@en ;
+   samm:description " indicates how much of a material is made from mechanically recycled waste generated after end-user use"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:mechanicalRecyclateContent a samm:Property ;
+   samm:preferredName "mechanical recyclate content"@en ;
+   samm:description "indicates how much of a material is derived from mechanically recycled sources, independent of whether the waste is pre- or post-consumer"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:chemicalPostConsumerRecyclateContent a samm:Property ;
+   samm:preferredName "chemical post consumer recyclate content"@en ;
+   samm:description "indicates the proportion of a material derived from chemically recycled waste generated after consumer use and disposal"@en ;
+   samm:characteristic :RangeMassSingleEntity .
+
+:chemicalPreConsumerRecyclateContent a samm:Property ;
+   samm:preferredName "chemical pre-consumer recyclate content"@en ;
+   samm:description "indicates the proportion of a material derived from chemically recycled waste generated during manufacturing before reaching the end consumer"@en ;
+   samm:characteristic :RangeMassSingleEntity .
+
+:chemicalRecyclateContent a samm:Property ;
+   samm:preferredName "chemical recyclate content"@en ;
+   samm:description "indicates the proportion of a material that is derived from chemically recycled sources, where materials are broken down and reprocessed at the molecular level"@en ;
+   samm:characteristic :RangeSingleEntity .
+
+:chemicalRecyclingCertificate a samm:Property ;
+   samm:preferredName "chemical recycling certificate"@en ;
+   samm:description "certificate (identifier and name) verifying the chemically recycled content"@en ;
+   samm:characteristic :CertificateSingleEntity .
+
