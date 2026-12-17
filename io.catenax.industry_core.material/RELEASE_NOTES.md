@@ -2,10 +2,20 @@
 
 All notable changes to this model will be documented in this file.
 
-## [1.0.0] 2026-07-01
+## [1.0.0] 2026-12-17
 
-- Initial version of the aspect model:
-    - MaterialCompliance
+### Added
+
+- initial version of the aspect models
     - MaterialContent
     - MaterialIdentification
-    - shared_material
+    - MaterialRegulatoryInformation
+- shared elements of the material models in shared_material
+
+### Changed
+
+n/a
+
+### Removed
+
+n/a
