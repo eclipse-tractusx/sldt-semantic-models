@@ -1,0 +1,13 @@
+# Report
+
+This was validated and generated at 30.11.2026 with SAMM CLI 2.16.0.
+
+| | Artifact | Message |
+|---|---|---|
+| ✅ | `SecondaryMaterialContent-aas.xml` | |
+| ✅ | `SecondaryMaterialContent.aasx` | |
+| ✅ | `SecondaryMaterialContent-schema.json` | |
+| ✅ | `SecondaryMaterialContent.json` | |
+| ✅ | `SecondaryMaterialContent.yml` | |
+| ✅ | `SecondaryMaterialContent.html` | |
+| ✅ | `SecondaryMaterialContent.parquet` | |
