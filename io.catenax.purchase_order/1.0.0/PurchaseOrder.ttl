@@ -1,0 +1,1210 @@
+#######################################################################
+# Copyright (c) 2026 Catena-X Automotive Network e.V.
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This work is made available under the terms of the
+# Creative Commons Attribution 4.0 International (CC-BY-4.0) license,
+# which is available at
+# https://creativecommons.org/licenses/by/4.0/legalcode.
+#
+# SPDX-License-Identifier: CC-BY-4.0
+#######################################################################
+# DRAFT for review. Based on the data model of VDA 5016 Part 2.
+#######################################################################
+
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.2.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.2.0#> .
+@prefix samm-e: <urn:samm:org.eclipse.esmf.samm:entity:2.2.0#> .
+@prefix unit: <urn:samm:org.eclipse.esmf.samm:unit:2.2.0#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ext-bpn: <urn:samm:io.catenax.shared.business_partner_number:3.0.0#> .
+@prefix : <urn:samm:io.catenax.purchase_order:1.0.0#> .
+
+:PurchaseOrder a samm:Aspect ;
+   samm:preferredName "Purchase order"@en ;
+   samm:description "Complete version of a purchase order sent by the Customer to the Supplier, based on the data model of VDA 5016 Part 2. Every change is sent as a complete new version."@en ;
+   samm:properties ( :buyer :seller [ samm:property :brand ; samm:optional true ] :documentCurrency :orderInformation :orderChangeInformation [ samm:property :referencedDocuments ; samm:optional true ] [ samm:property :notes ; samm:optional true ] :lineItems ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+:buyer a samm:Property ;
+   samm:preferredName "Buyer"@en ;
+   samm:description "The party that orders the goods (Customer). VDA 5016: Buyer."@en ;
+   samm:characteristic :BuyerCharacteristic .
+
+:seller a samm:Property ;
+   samm:preferredName "Seller"@en ;
+   samm:description "The party that supplies the goods (Supplier). VDA 5016: Seller."@en ;
+   samm:characteristic :SellerCharacteristic .
+
+:brand a samm:Property ;
+   samm:preferredName "Brand"@en ;
+   samm:description "Brand of the Customer under which the order is placed. VDA 5016: Brand."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Example Brand" .
+
+:documentCurrency a samm:Property ;
+   samm:preferredName "Document Currency"@en ;
+   samm:description "Currency of all amounts in the purchase order unless another currency is given for an amount, as ISO 4217 code. VDA 5016: Document Currency."@en ;
+   samm:characteristic :CurrencyCodeTrait ;
+   samm:exampleValue "EUR" .
+
+:orderInformation a samm:Property ;
+   samm:preferredName "Order Information"@en ;
+   samm:description "Identification and version of the purchase order. VDA 5016: Order Information."@en ;
+   samm:characteristic :OrderInformationCharacteristic .
+
+:orderChangeInformation a samm:Property ;
+   samm:preferredName "Order Change Information"@en ;
+   samm:description "Change indicator of the purchase order as a whole compared with the previous version. VDA 5016: Order Change Information."@en ;
+   samm:characteristic :ChangeInformationCharacteristic .
+
+:referencedDocuments a samm:Property ;
+   samm:preferredName "Referenced Documents"@en ;
+   samm:description "Documents the purchase order refers to, for example a framework contract. VDA 5016: Referenced Document."@en ;
+   samm:characteristic :ReferencedDocumentList .
+
+:notes a samm:Property ;
+   samm:preferredName "Notes"@en ;
+   samm:description "Free-text notes on the purchase order. VDA 5016: Note."@en ;
+   samm:characteristic :NoteList .
+
+:lineItems a samm:Property ;
+   samm:preferredName "Line Items"@en ;
+   samm:description "Positions of the purchase order. VDA 5016: Line Item."@en ;
+   samm:characteristic :LineItemListMin1 .
+
+:partyId a samm:Property ;
+   samm:preferredName "Party ID"@en ;
+   samm:description "Identifier of the party. VDA 5016: ID/Content."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "4711-0815" .
+
+:agencyId a samm:Property ;
+   samm:preferredName "Agency ID"@en ;
+   samm:description "Agency that issued the identifier, for example the Customer or DUNS. VDA 5016: ID/Agency ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Customer" .
+
+:addressTypeCode a samm:Property ;
+   samm:preferredName "Address Type Code"@en ;
+   samm:description "Type of address. VDA 5016: Address Type Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Billing" .
+
+:addressLines a samm:Property ;
+   samm:preferredName "Address Lines"@en ;
+   samm:description "Free-text address lines, up to five. VDA 5016: Address Line."@en ;
+   samm:characteristic :TextListMax5 ;
+   samm:exampleValue "Building 3, Gate 2" .
+
+:streets a samm:Property ;
+   samm:preferredName "Streets"@en ;
+   samm:description "Street and house number, up to two lines. VDA 5016: Street."@en ;
+   samm:characteristic :TextListMax2 ;
+   samm:exampleValue "Hauptstrasse 1" .
+
+:city a samm:Property ;
+   samm:preferredName "City"@en ;
+   samm:description "City. VDA 5016: City."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Stuttgart" .
+
+:postalCode a samm:Property ;
+   samm:preferredName "Postal Code"@en ;
+   samm:description "Postal code. VDA 5016: Postal ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "70173" .
+
+:countrySubDivision a samm:Property ;
+   samm:preferredName "Country Sub Division"@en ;
+   samm:description "Country subdivision, for example state or province. VDA 5016: Country Sub Division."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "BW" .
+
+:countryCode a samm:Property ;
+   samm:preferredName "Country Code"@en ;
+   samm:description "Country as ISO 3166-1 alpha-2 code. VDA 5016: Country Code."@en ;
+   samm:characteristic :CountryCodeTrait ;
+   samm:exampleValue "DE" .
+
+:geoCoordinates a samm:Property ;
+   samm:preferredName "Geo Coordinates"@en ;
+   samm:description "Geographic coordinates of the address. VDA 5016: Geo Coordinates."@en ;
+   samm:characteristic :GeoCoordinatesCharacteristic .
+
+:latitude a samm:Property ;
+   samm:preferredName "Latitude"@en ;
+   samm:description "Latitude in decimal degrees. VDA 5016: Latitude."@en ;
+   samm:characteristic :LatitudeCharacteristic ;
+   samm:exampleValue "48.7758"^^xsd:decimal .
+
+:longitude a samm:Property ;
+   samm:preferredName "Longitude"@en ;
+   samm:description "Longitude in decimal degrees. VDA 5016: Longitude."@en ;
+   samm:characteristic :LongitudeCharacteristic ;
+   samm:exampleValue "9.1829"^^xsd:decimal .
+
+:altitude a samm:Property ;
+   samm:preferredName "Altitude"@en ;
+   samm:description "Altitude in metres. VDA 5016: Altitude."@en ;
+   samm:characteristic :AltitudeCharacteristic ;
+   samm:exampleValue "245"^^xsd:decimal .
+
+:contactId a samm:Property ;
+   samm:preferredName "Contact ID"@en ;
+   samm:description "Identifier of the contact. VDA 5016: ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "C-1001" .
+
+:contactName a samm:Property ;
+   samm:preferredName "Contact Name"@en ;
+   samm:description "Name of the contact. VDA 5016: Name."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Purchasing team engines" .
+
+:departmentName a samm:Property ;
+   samm:preferredName "Department Name"@en ;
+   samm:description "Department of the contact. VDA 5016: Department Name."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Purchasing" .
+
+:contactPersonName a samm:Property ;
+   samm:preferredName "Contact Person Name"@en ;
+   samm:description "Name of the contact person. VDA 5016: Contact Person Name."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Erika Mustermann" .
+
+:contactPersonShortForm a samm:Property ;
+   samm:preferredName "Contact Person Short Form"@en ;
+   samm:description "Short form of the contact person, for example initials. VDA 5016: Contact Person Short Form."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "EMU" .
+
+:telephoneNumber a samm:Property ;
+   samm:preferredName "Telephone Number"@en ;
+   samm:description "Telephone number. VDA 5016: Communication Means/Telephone Number."@en ;
+   samm:characteristic :PhoneNumberTrait ;
+   samm:exampleValue "+49 711 1234567" .
+
+:faxNumber a samm:Property ;
+   samm:preferredName "Fax Number"@en ;
+   samm:description "Fax number. VDA 5016: Communication Means/Fax Number."@en ;
+   samm:characteristic :PhoneNumberTrait ;
+   samm:exampleValue "+49 711 1234568" .
+
+:mobilePhoneNumber a samm:Property ;
+   samm:preferredName "Mobile Phone Number"@en ;
+   samm:description "Mobile phone number. VDA 5016: Communication Means/Mobile Phone Number."@en ;
+   samm:characteristic :PhoneNumberTrait ;
+   samm:exampleValue "+49 170 1234567" .
+
+:emailAddress a samm:Property ;
+   samm:preferredName "Email Address"@en ;
+   samm:description "E-mail address. VDA 5016: Communication Means/Email Address."@en ;
+   samm:characteristic :EmailAddressTrait ;
+   samm:exampleValue "purchasing@example.com" .
+
+:internalMailAddress a samm:Property ;
+   samm:preferredName "Internal Mail Address"@en ;
+   samm:description "Internal mail address, for example a mail stop. VDA 5016: Communication Means/Internal Mail Address."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Mail stop 12" .
+
+:webAddress a samm:Property ;
+   samm:preferredName "Web Address"@en ;
+   samm:description "Web address. VDA 5016: Communication Means/Web Address."@en ;
+   samm:characteristic :WebAddressCharacteristic ;
+   samm:exampleValue "https://www.example.com"^^xsd:anyURI .
+
+:locationId a samm:Property ;
+   samm:preferredName "Location ID"@en ;
+   samm:description "Identifier of the location. VDA 5016: ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "UL-07" .
+
+:locationName a samm:Property ;
+   samm:preferredName "Location Name"@en ;
+   samm:description "Name of the location. VDA 5016: Name."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Unloading point 7" .
+
+:address a samm:Property ;
+   samm:preferredName "Address"@en ;
+   samm:description "Postal address. VDA 5016: Address."@en ;
+   samm:characteristic :AddressCharacteristic .
+
+:relatedLocations a samm:Property ;
+   samm:preferredName "Related Locations"@en ;
+   samm:description "Up to two related locations, for example gate and dock. VDA 5016: RelatedLocationOne."@en ;
+   samm:characteristic :RelatedLocationListMax2 .
+
+:quantityValue a samm:Property ;
+   samm:preferredName "Quantity Value"@en ;
+   samm:description "Numeric value of the quantity. VDA 5016: Content."@en ;
+   samm:characteristic :DecimalCharacteristic ;
+   samm:exampleValue "1000"^^xsd:decimal .
+
+:unitCode a samm:Property ;
+   samm:preferredName "Unit Code"@en ;
+   samm:description "Unit of the quantity as UN/ECE Recommendation 20 code. VDA 5016: Unit Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "H87" .
+
+:amount a samm:Property ;
+   samm:preferredName "Amount"@en ;
+   samm:description "Numeric amount. VDA 5016: Content."@en ;
+   samm:characteristic :DecimalCharacteristic ;
+   samm:exampleValue "12.50"^^xsd:decimal .
+
+:currencyCode a samm:Property ;
+   samm:preferredName "Currency Code"@en ;
+   samm:description "Currency as ISO 4217 code. If missing, the document currency applies. VDA 5016: Currency Code."@en ;
+   samm:characteristic :CurrencyCodeTrait ;
+   samm:exampleValue "EUR" .
+
+:subjectCode a samm:Property ;
+   samm:preferredName "Subject Code"@en ;
+   samm:description "Subject of the note. VDA 5016: Subject Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Delivery" .
+
+:texts a samm:Property ;
+   samm:preferredName "Texts"@en ;
+   samm:description "Text of the note, one entry per language. VDA 5016: Text."@en ;
+   samm:characteristic :LangStringListMin1 ;
+   samm:exampleValue "Deliver to gate 2 only"@en .
+
+:changeIndicator a samm:Property ;
+   samm:preferredName "Change Indicator"@en ;
+   samm:description "Kind of change compared with the previous version. VDA 5016: Change Indicator."@en ;
+   samm:characteristic :ChangeIndicatorCharacteristic ;
+   samm:exampleValue "Changed" .
+
+:changeDate a samm:Property ;
+   samm:preferredName "Change Date"@en ;
+   samm:description "Date and time of the change. VDA 5016: Issue Date."@en ;
+   samm:characteristic samm-c:Timestamp ;
+   samm:exampleValue "2026-12-18T09:00:00Z"^^xsd:dateTime .
+
+:changeReasonCode a samm:Property ;
+   samm:preferredName "Change Reason Code"@en ;
+   samm:description "Coded reason for the change. VDA 5016: Change Reason Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "QTY" .
+
+:changeReasonText a samm:Property ;
+   samm:preferredName "Change Reason Text"@en ;
+   samm:description "Reason for the change as text. VDA 5016: Change Reason Text."@en ;
+   samm:characteristic samm-c:MultiLanguageText ;
+   samm:exampleValue "Quantity increased"@en .
+
+:orderId a samm:Property ;
+   samm:preferredName "Order ID"@en ;
+   samm:description "Number of the purchase order assigned by the Customer. VDA 5016: ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "4500012345" .
+
+:orderIssueDate a samm:Property ;
+   samm:preferredName "Order Issue Date"@en ;
+   samm:description "Date and time the purchase order version was issued. VDA 5016: Issue Date."@en ;
+   samm:characteristic samm-c:Timestamp ;
+   samm:exampleValue "2026-12-18T09:00:00Z"^^xsd:dateTime .
+
+:version a samm:Property ;
+   samm:preferredName "Version"@en ;
+   samm:description "Version of the purchase order. Each new version has a higher number. VDA 5016: Version."@en ;
+   samm:characteristic :PositiveIntegerCharacteristic ;
+   samm:exampleValue "3"^^xsd:positiveInteger .
+
+:initialOrderDate a samm:Property ;
+   samm:preferredName "Initial Order Date"@en ;
+   samm:description "Date and time of the first version of the purchase order. VDA 5016: Initial Order Date."@en ;
+   samm:characteristic samm-c:Timestamp ;
+   samm:exampleValue "2026-11-02T08:30:00Z"^^xsd:dateTime .
+
+:documentTypeCode a samm:Property ;
+   samm:preferredName "Document Type Code"@en ;
+   samm:description "Type of the referenced document. VDA 5016: Type Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Framework contract" .
+
+:documentId a samm:Property ;
+   samm:preferredName "Document ID"@en ;
+   samm:description "Identifier of the referenced document. VDA 5016: ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "FC-2026-017" .
+
+:documentLineId a samm:Property ;
+   samm:preferredName "Document Line ID"@en ;
+   samm:description "Line in the referenced document. VDA 5016: Line ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "10" .
+
+:referenceTexts a samm:Property ;
+   samm:preferredName "Reference Texts"@en ;
+   samm:description "Text about the reference. VDA 5016: Reference Text."@en ;
+   samm:characteristic :LangStringList ;
+   samm:exampleValue "Framework contract 2026"@en .
+
+:documentIssueDate a samm:Property ;
+   samm:preferredName "Document Issue Date"@en ;
+   samm:description "Date the referenced document was issued. VDA 5016: Issue Date."@en ;
+   samm:characteristic samm-c:Timestamp ;
+   samm:exampleValue "2026-01-15T00:00:00Z"^^xsd:dateTime .
+
+:bpnl a samm:Property ;
+   samm:preferredName "BPNL"@en ;
+   samm:description "BPNL of the Customer. VDA 5016: ID."@en ;
+   samm:characteristic ext-bpn:BpnlCharacteristic ;
+   samm:exampleValue "BPNL00000003AYRE" .
+
+:partyIds a samm:Property ;
+   samm:preferredName "Party IDs"@en ;
+   samm:description "Further identifiers of the party besides the BPN, for example the supplier number at the Customer. VDA 5016: ID."@en ;
+   samm:characteristic :PartyIdentifierList .
+
+:names a samm:Property ;
+   samm:preferredName "Names"@en ;
+   samm:description "Name of the party, in up to four lines. VDA 5016: Name."@en ;
+   samm:characteristic :TextListMax4 ;
+   samm:exampleValue "Example Supplier GmbH" .
+
+:purchasingContact a samm:Property ;
+   samm:preferredName "Purchasing Contact"@en ;
+   samm:description "Purchasing contact at the Customer. VDA 5016: Purchasing Contact."@en ;
+   samm:characteristic :ContactCharacteristic .
+
+:bpnsOrBpna a samm:Property ;
+   samm:preferredName "BPNS Or BPNA"@en ;
+   samm:description "BPNS or BPNA of the delivery place. VDA 5016: ID."@en ;
+   samm:characteristic ext-bpn:BpnsOrBpnaCharacteristic ;
+   samm:exampleValue "BPNS000000000AB1" .
+
+:informationContact a samm:Property ;
+   samm:preferredName "Information Contact"@en ;
+   samm:description "General contact at the delivery place. VDA 5016: Information Contact."@en ;
+   samm:characteristic :ContactCharacteristic .
+
+:deliveryContact a samm:Property ;
+   samm:preferredName "Delivery Contact"@en ;
+   samm:description "Contact for deliveries. VDA 5016: Delivery Contact."@en ;
+   samm:characteristic :ContactCharacteristic .
+
+:scheduleContact a samm:Property ;
+   samm:preferredName "Schedule Contact"@en ;
+   samm:description "Contact for delivery schedules. VDA 5016: Schedule Contact."@en ;
+   samm:characteristic :ContactCharacteristic .
+
+:materialControlContact a samm:Property ;
+   samm:preferredName "Material Control Contact"@en ;
+   samm:description "Contact for material control. VDA 5016: Material Control Contact."@en ;
+   samm:characteristic :ContactCharacteristic .
+
+:unloadingLocation a samm:Property ;
+   samm:preferredName "Unloading Location"@en ;
+   samm:description "Unloading point at the delivery place. VDA 5016: Unloading Location."@en ;
+   samm:characteristic :LocationCharacteristic .
+
+:storageLocation a samm:Property ;
+   samm:preferredName "Storage Location"@en ;
+   samm:description "Storage location at the delivery place. VDA 5016: Storage Location."@en ;
+   samm:characteristic :LocationCharacteristic .
+
+:internalDestinationLocation a samm:Property ;
+   samm:preferredName "Internal Destination Location"@en ;
+   samm:description "Internal destination at the delivery place, for example a production line. VDA 5016: Internal Destination Location."@en ;
+   samm:characteristic :LocationCharacteristic .
+
+:expeditionContact a samm:Property ;
+   samm:preferredName "Expedition Contact"@en ;
+   samm:description "Contact for dispatch. VDA 5016: Expedition Contact."@en ;
+   samm:characteristic :ContactCharacteristic .
+
+:loadingLocation a samm:Property ;
+   samm:preferredName "Loading Location"@en ;
+   samm:description "Loading point at the shipping place. VDA 5016: Loading Location."@en ;
+   samm:characteristic :LocationCharacteristic .
+
+:invoiceeBpnl a samm:Property ;
+   samm:preferredName "Invoicee BPNL"@en ;
+   samm:description "BPNL of the invoicee. VDA 5016: ID."@en ;
+   samm:characteristic ext-bpn:BpnlCharacteristic ;
+   samm:exampleValue "BPNL00000003AYRE" .
+
+:addresses a samm:Property ;
+   samm:preferredName "Addresses"@en ;
+   samm:description "Addresses of the invoicee. VDA 5016: Address."@en ;
+   samm:characteristic :AddressList .
+
+:plantBpns a samm:Property ;
+   samm:preferredName "Plant BPNS"@en ;
+   samm:description "BPNS of the production plant. VDA 5016: ID."@en ;
+   samm:characteristic ext-bpn:BpnsCharacteristic ;
+   samm:exampleValue "BPNS000000000AB2" .
+
+:lineId a samm:Property ;
+   samm:preferredName "Line ID"@en ;
+   samm:description "Number of the position within the purchase order. VDA 5016: Line ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "10" .
+
+:lineItemChangeInformation a samm:Property ;
+   samm:preferredName "Line Item Change Information"@en ;
+   samm:description "Change of the position compared with the previous version. VDA 5016: Line Item Change Information."@en ;
+   samm:characteristic :ChangeInformationCharacteristic .
+
+:productDetails a samm:Property ;
+   samm:preferredName "Product Details"@en ;
+   samm:description "Ordered product. VDA 5016: Product Details."@en ;
+   samm:characteristic :ProductDetailsCharacteristic .
+
+:distributionLevels a samm:Property ;
+   samm:preferredName "Distribution Levels"@en ;
+   samm:description "Delivery-related details of the position, for example per delivery place. VDA 5016: Distribution Level."@en ;
+   samm:characteristic :DistributionLevelListMin1 .
+
+:deliveryQuota a samm:Property ;
+   samm:preferredName "Delivery Quota"@en ;
+   samm:description "Share of the Customer's demand for the product assigned to the Supplier, in percent. VDA 5016: Delivery Quota."@en ;
+   samm:characteristic :DecimalCharacteristic ;
+   samm:exampleValue "60"^^xsd:decimal .
+
+:lineItemNotes a samm:Property ;
+   samm:preferredName "Line Item Notes"@en ;
+   samm:description "Free-text notes on the position. VDA 5016: Line Item Note."@en ;
+   samm:characteristic :NoteList .
+
+:buyerAssignedProductId a samm:Property ;
+   samm:preferredName "Buyer Assigned Product ID"@en ;
+   samm:description "Part number of the Customer. VDA 5016: Buyer Assigned Product ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "A123456789" .
+
+:changeIndex a samm:Property ;
+   samm:preferredName "Change Index"@en ;
+   samm:description "Change index of the Customer's part number. VDA 5016: Buyer Assigned Product ID/Change Index."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "B" .
+
+:sellerAssignedProductId a samm:Property ;
+   samm:preferredName "Seller Assigned Product ID"@en ;
+   samm:description "Part number of the Supplier. VDA 5016: Seller Assigned Product ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "S-998877" .
+
+:otherProductRelatedIds a samm:Property ;
+   samm:preferredName "Other Product Related IDs"@en ;
+   samm:description "Further product identifiers. VDA 5016: Other Product Related ID."@en ;
+   samm:characteristic :ProductRelatedIdList .
+
+:productNames a samm:Property ;
+   samm:preferredName "Product Names"@en ;
+   samm:description "Name of the product, one entry per language. VDA 5016: Product Name."@en ;
+   samm:characteristic :LangStringListMin1 ;
+   samm:exampleValue "Oil pump"@en .
+
+:productDescriptions a samm:Property ;
+   samm:preferredName "Product Descriptions"@en ;
+   samm:description "Description of the product, one entry per language. VDA 5016: Product Description."@en ;
+   samm:characteristic :LangStringList ;
+   samm:exampleValue "Oil pump for 4-cylinder engine"@en .
+
+:productCategoryCode a samm:Property ;
+   samm:preferredName "Product Category Code"@en ;
+   samm:description "Category of the product. VDA 5016: Product Category Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Series part" .
+
+:objectClassTypeCode a samm:Property ;
+   samm:preferredName "Object Class Type Code"@en ;
+   samm:description "Class of the identified object. VDA 5016: Object Class Type Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Drawing" .
+
+:productRelatedId a samm:Property ;
+   samm:preferredName "Product Related ID"@en ;
+   samm:description "Identifier. VDA 5016: ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "DRW-123456" .
+
+:identityQualifierCode a samm:Property ;
+   samm:preferredName "Identity Qualifier Code"@en ;
+   samm:description "Qualifier of the identifier. VDA 5016: Identity Qualifier Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Customer drawing number" .
+
+:distributionLevelId a samm:Property ;
+   samm:preferredName "Distribution Level ID"@en ;
+   samm:description "Identifier of the distribution level within the position. VDA 5016: Distribution Level ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "1" .
+
+:changeInformation a samm:Property ;
+   samm:preferredName "Change Information"@en ;
+   samm:description "Change of the distribution level compared with the previous version. VDA 5016: Change Information."@en ;
+   samm:characteristic :ChangeInformationCharacteristic .
+
+:shipTo a samm:Property ;
+   samm:preferredName "Ship To"@en ;
+   samm:description "Place the goods are delivered to. VDA 5016: Ship To."@en ;
+   samm:characteristic :ShipToCharacteristic .
+
+:shipFrom a samm:Property ;
+   samm:preferredName "Ship From"@en ;
+   samm:description "Places the goods are shipped from. VDA 5016: Ship From."@en ;
+   samm:characteristic :ShipFromListMin1 .
+
+:invoicee a samm:Property ;
+   samm:preferredName "Invoicee"@en ;
+   samm:description "Party that receives the invoice. VDA 5016: Invoicee."@en ;
+   samm:characteristic :InvoiceeCharacteristic .
+
+:productionPlants a samm:Property ;
+   samm:preferredName "Production Plants"@en ;
+   samm:description "Plants where the goods are used. VDA 5016: Production Plant."@en ;
+   samm:characteristic :ProductionPlantList .
+
+:packageDetails a samm:Property ;
+   samm:preferredName "Package Details"@en ;
+   samm:description "Packaging of the goods. VDA 5016: Package Details."@en ;
+   samm:characteristic :PackageDetailsCharacteristic .
+
+:deliveryTerms a samm:Property ;
+   samm:preferredName "Delivery Terms"@en ;
+   samm:description "Delivery terms, for example Incoterms. VDA 5016: Delivery Terms."@en ;
+   samm:characteristic :DeliveryTermsCharacteristic .
+
+:paymentTerms a samm:Property ;
+   samm:preferredName "Payment Terms"@en ;
+   samm:description "Payment terms as code. VDA 5016: Payment Terms."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "30 days net" .
+
+:usageKey a samm:Property ;
+   samm:preferredName "Usage Key"@en ;
+   samm:description "Usage key of the Customer. VDA 5016: Usage Key."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Series" .
+
+:priceDetails a samm:Property ;
+   samm:preferredName "Price Details"@en ;
+   samm:description "Prices valid for the position. VDA 5016: Price Details."@en ;
+   samm:characteristic :PriceDetailsList .
+
+:packageTypeCodes a samm:Property ;
+   samm:preferredName "Package Type Codes"@en ;
+   samm:description "Types of packaging, for example container type. VDA 5016: Package Type Code."@en ;
+   samm:characteristic :TextList ;
+   samm:exampleValue "Small load carrier" .
+
+:packagingLevelCode a samm:Property ;
+   samm:preferredName "Packaging Level Code"@en ;
+   samm:description "Packaging level. VDA 5016: Packaging Level Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Outer" .
+
+:packagingTermsCode a samm:Property ;
+   samm:preferredName "Packaging Terms Code"@en ;
+   samm:description "Packaging terms. VDA 5016: Packaging Terms Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Returnable" .
+
+:packageQuantity a samm:Property ;
+   samm:preferredName "Package Quantity"@en ;
+   samm:description "Number of packages. VDA 5016: Package Quantity."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:packageDimensions a samm:Property ;
+   samm:preferredName "Package Dimensions"@en ;
+   samm:description "Dimensions of a package. VDA 5016: Package Dimensions."@en ;
+   samm:characteristic :PackageDimensionsCharacteristic .
+
+:maximumLoadingWeight a samm:Property ;
+   samm:preferredName "Maximum Loading Weight"@en ;
+   samm:description "Maximum loading weight of a package. VDA 5016: Maximum Loading Weight."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:maximumStorageStackability a samm:Property ;
+   samm:preferredName "Maximum Storage Stackability"@en ;
+   samm:description "Maximum number of packages stacked in storage. VDA 5016: Maximum Storage Stackability."@en ;
+   samm:characteristic :CountCharacteristic ;
+   samm:exampleValue "4"^^xsd:nonNegativeInteger .
+
+:maximumTransportStackability a samm:Property ;
+   samm:preferredName "Maximum Transport Stackability"@en ;
+   samm:description "Maximum number of packages stacked in transport. VDA 5016: Maximum Transport Stackability."@en ;
+   samm:characteristic :CountCharacteristic ;
+   samm:exampleValue "2"^^xsd:nonNegativeInteger .
+
+:tareWeight a samm:Property ;
+   samm:preferredName "Tare Weight"@en ;
+   samm:description "Tare weight of a package. VDA 5016: Tare Weight."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:containedPackagesQuantity a samm:Property ;
+   samm:preferredName "Contained Packages Quantity"@en ;
+   samm:description "Number of inner packages in a package. VDA 5016: Contained Packages Quantity."@en ;
+   samm:characteristic :CountCharacteristic ;
+   samm:exampleValue "8"^^xsd:nonNegativeInteger .
+
+:containedProductsQuantity a samm:Property ;
+   samm:preferredName "Contained Products Quantity"@en ;
+   samm:description "Quantity of products in a package. VDA 5016: Contained Products Quantity."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:length a samm:Property ;
+   samm:preferredName "Length"@en ;
+   samm:description "Length. VDA 5016: Length."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:width a samm:Property ;
+   samm:preferredName "Width"@en ;
+   samm:description "Width. VDA 5016: Width."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:height a samm:Property ;
+   samm:preferredName "Height"@en ;
+   samm:description "Height. VDA 5016: Hight."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:volume a samm:Property ;
+   samm:preferredName "Volume"@en ;
+   samm:description "Volume. VDA 5016: Volume."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:deliveryTermsCode a samm:Property ;
+   samm:preferredName "Delivery Terms Code"@en ;
+   samm:description "Delivery terms as code, for example an Incoterm. VDA 5016: Delivery Terms Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "FCA" .
+
+:deliveryTermsDescription a samm:Property ;
+   samm:preferredName "Delivery Terms Description"@en ;
+   samm:description "Delivery terms as text. VDA 5016: Delivery Terms Description."@en ;
+   samm:characteristic samm-c:MultiLanguageText ;
+   samm:exampleValue "Free carrier, Supplier plant"@en .
+
+:deliveryTermsLocation a samm:Property ;
+   samm:preferredName "Delivery Terms Location"@en ;
+   samm:description "Place the delivery terms refer to. VDA 5016: Delivery Terms Location."@en ;
+   samm:characteristic :LocationCharacteristic .
+
+:priceInformationId a samm:Property ;
+   samm:preferredName "Price Information ID"@en ;
+   samm:description "Identifier of the price information. VDA 5016: Price Information ID."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "P-2026-001" .
+
+:basePrice a samm:Property ;
+   samm:preferredName "Base Price"@en ;
+   samm:description "Base price before conditions. VDA 5016: Base Price."@en ;
+   samm:characteristic :MonetaryAmountCharacteristic .
+
+:effectivePrice a samm:Property ;
+   samm:preferredName "Effective Price"@en ;
+   samm:description "Price after all conditions. VDA 5016: Effective Price."@en ;
+   samm:characteristic :MonetaryAmountCharacteristic .
+
+:validFrom a samm:Property ;
+   samm:preferredName "Valid From"@en ;
+   samm:description "First day the price is valid. VDA 5016: Valid From Date."@en ;
+   samm:characteristic :DateCharacteristic ;
+   samm:exampleValue "2026-01-01"^^xsd:date .
+
+:validTo a samm:Property ;
+   samm:preferredName "Valid To"@en ;
+   samm:description "Last day the price is valid. VDA 5016: Valid To Date."@en ;
+   samm:characteristic :DateCharacteristic ;
+   samm:exampleValue "2026-12-31"^^xsd:date .
+
+:unitPriceBaseQuantity a samm:Property ;
+   samm:preferredName "Unit Price Base Quantity"@en ;
+   samm:description "Quantity the price refers to, for example 100 pieces. VDA 5016: Unit Price Base Quantity."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:priceCategoryCode a samm:Property ;
+   samm:preferredName "Price Category Code"@en ;
+   samm:description "Category of the price. VDA 5016: Price Category Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Series price" .
+
+:priceConditions a samm:Property ;
+   samm:preferredName "Price Conditions"@en ;
+   samm:description "Conditions that change the price, for example surcharges. VDA 5016: Price Conditions."@en ;
+   samm:characteristic :PriceConditionList .
+
+:priceConditionCode a samm:Property ;
+   samm:preferredName "Price Condition Code"@en ;
+   samm:description "Kind of condition. VDA 5016: Price Condition Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Material surcharge" .
+
+:priceConditionDescription a samm:Property ;
+   samm:preferredName "Price Condition Description"@en ;
+   samm:description "Description of the condition. VDA 5016: Price Condition Description."@en ;
+   samm:characteristic samm-c:MultiLanguageText ;
+   samm:exampleValue "Aluminium surcharge"@en .
+
+:conditionPrice a samm:Property ;
+   samm:preferredName "Condition Price"@en ;
+   samm:description "Amount of the condition. VDA 5016: Condition Price."@en ;
+   samm:characteristic :MonetaryAmountCharacteristic .
+
+:priceChangePercentage a samm:Property ;
+   samm:preferredName "Price Change Percentage"@en ;
+   samm:description "Change of the price by the condition, in percent. VDA 5016: Price Change Percentage."@en ;
+   samm:characteristic :DecimalCharacteristic ;
+   samm:exampleValue "2.5"^^xsd:decimal .
+
+:materialPriceNotation a samm:Property ;
+   samm:preferredName "Material Price Notation"@en ;
+   samm:description "Raw material price the condition is based on. VDA 5016: Material Price Notation."@en ;
+   samm:characteristic :MaterialPriceNotationCharacteristic .
+
+:materialSurchargeLumpSum a samm:Property ;
+   samm:preferredName "Material Surcharge Lump Sum"@en ;
+   samm:description "Lump-sum material surcharge. VDA 5016: Material Surcharge Lump Sum."@en ;
+   samm:characteristic :MonetaryAmountCharacteristic .
+
+:participationRate a samm:Property ;
+   samm:preferredName "Participation Rate"@en ;
+   samm:description "Share of a raw material price change that is passed on, in percent. VDA 5016: Participation Rate."@en ;
+   samm:characteristic :DecimalCharacteristic ;
+   samm:exampleValue "100"^^xsd:decimal .
+
+:foreignCurrency a samm:Property ;
+   samm:preferredName "Foreign Currency"@en ;
+   samm:description "Foreign currency the condition is based on. VDA 5016: Foreign Currency."@en ;
+   samm:characteristic :ForeignCurrencyCharacteristic .
+
+:foreignCurrencyConditionPrice a samm:Property ;
+   samm:preferredName "Foreign Currency Condition Price"@en ;
+   samm:description "Amount of the condition in the foreign currency. VDA 5016: Foreign Currency Condition Price."@en ;
+   samm:characteristic :MonetaryAmountCharacteristic .
+
+:materialNotation a samm:Property ;
+   samm:preferredName "Material Notation"@en ;
+   samm:description "Price of the raw material. VDA 5016: Material Notation."@en ;
+   samm:characteristic :MonetaryAmountCharacteristic .
+
+:materialNotationBaseQuantity a samm:Property ;
+   samm:preferredName "Material Notation Base Quantity"@en ;
+   samm:description "Quantity the raw material price refers to. VDA 5016: Material Notation Base Quantity."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:materialWeight a samm:Property ;
+   samm:preferredName "Material Weight"@en ;
+   samm:description "Weight of the raw material in the product. VDA 5016: Material Weight."@en ;
+   samm:characteristic :MaterialWeightCharacteristic .
+
+:weightTypeCode a samm:Property ;
+   samm:preferredName "Weight Type Code"@en ;
+   samm:description "Kind of weight, for example gross or net. VDA 5016: Weight Type Code."@en ;
+   samm:characteristic samm-c:Text ;
+   samm:exampleValue "Net" .
+
+:foreignCurrencyCode a samm:Property ;
+   samm:preferredName "Foreign Currency Code"@en ;
+   samm:description "Currency as ISO 4217 code. If missing, the document currency applies. VDA 5016: Currency Code."@en ;
+   samm:characteristic :CurrencyCodeTrait ;
+   samm:exampleValue "USD" .
+
+:exchangeRate a samm:Property ;
+   samm:preferredName "Exchange Rate"@en ;
+   samm:description "Exchange rate to the document currency. VDA 5016: Currency Exchange Rate."@en ;
+   samm:characteristic :DecimalCharacteristic ;
+   samm:exampleValue "1.0850"^^xsd:decimal .
+
+:exchangeRateDate a samm:Property ;
+   samm:preferredName "Exchange Rate Date"@en ;
+   samm:description "Date of the exchange rate. VDA 5016: Currency Exchange Rate Date."@en ;
+   samm:characteristic :DateCharacteristic ;
+   samm:exampleValue "2026-12-01"^^xsd:date .
+
+:BuyerCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single buyer."@en ;
+   samm:dataType :Buyer .
+
+:SellerCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single seller."@en ;
+   samm:dataType :Seller .
+
+:CurrencyCodeTrait a samm-c:Trait ;
+   samm:description "Currency as ISO 4217 alphabetic code."@en ;
+   samm-c:baseCharacteristic [ a samm:Characteristic ; samm:dataType xsd:string ] ;
+   samm-c:constraint [ a samm-c:RegularExpressionConstraint ; samm:value "^[A-Z]{3}$" ] .
+
+:OrderInformationCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single order information."@en ;
+   samm:dataType :OrderInformation .
+
+:ChangeInformationCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single change information."@en ;
+   samm:dataType :ChangeInformation .
+
+:ReferencedDocumentList a samm-c:List ;
+   samm:description "List of referenced document."@en ;
+   samm:dataType :ReferencedDocument .
+
+:NoteList a samm-c:List ;
+   samm:description "List of note."@en ;
+   samm:dataType :Note .
+
+:LineItemList a samm-c:List ;
+   samm:description "List of line item."@en ;
+   samm:dataType :LineItem .
+
+:LineItemListMin1 a samm-c:Trait ;
+   samm:description "List of line item with at least 1 entries."@en ;
+   samm-c:baseCharacteristic :LineItemList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:minValue "1"^^xsd:nonNegativeInteger ] .
+
+:TextList a samm-c:List ;
+   samm:description "List of texts."@en ;
+   samm:dataType xsd:string .
+
+:TextListMax5 a samm-c:Trait ;
+   samm:description "List of texts with at most 5 entries."@en ;
+   samm-c:baseCharacteristic :TextList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:maxValue "5"^^xsd:nonNegativeInteger ] .
+
+:TextListMax2 a samm-c:Trait ;
+   samm:description "List of texts with at most 2 entries."@en ;
+   samm-c:baseCharacteristic :TextList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:maxValue "2"^^xsd:nonNegativeInteger ] .
+
+:CountryCodeTrait a samm-c:Trait ;
+   samm:description "Country as ISO 3166-1 alpha-2 code."@en ;
+   samm-c:baseCharacteristic [ a samm:Characteristic ; samm:dataType xsd:string ] ;
+   samm-c:constraint [ a samm-c:RegularExpressionConstraint ; samm:value "^[A-Z]{2}$" ] .
+
+:GeoCoordinatesCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single geo coordinates."@en ;
+   samm:dataType :GeoCoordinates .
+
+:LatitudeCharacteristic a samm-c:Measurement ;
+   samm:description "Latitude in decimal degrees, WGS 84."@en ;
+   samm:dataType xsd:decimal ;
+   samm-c:unit unit:degreeUnitOfAngle .
+
+:LongitudeCharacteristic a samm-c:Measurement ;
+   samm:description "Longitude in decimal degrees, WGS 84."@en ;
+   samm:dataType xsd:decimal ;
+   samm-c:unit unit:degreeUnitOfAngle .
+
+:AltitudeCharacteristic a samm-c:Measurement ;
+   samm:description "Altitude above sea level in metres."@en ;
+   samm:dataType xsd:decimal ;
+   samm-c:unit unit:metre .
+
+:PhoneNumberTrait a samm-c:Trait ;
+   samm:description "Phone number, pattern as in io.catenax.shared.contact_information:4.0.0."@en ;
+   samm-c:baseCharacteristic [ a samm:Characteristic ; samm:dataType xsd:string ] ;
+   samm-c:constraint [ a samm-c:RegularExpressionConstraint ; samm:value "^[+]?[0-9 ]+$" ] .
+
+:EmailAddressTrait a samm-c:Trait ;
+   samm:description "E-mail address, pattern as in io.catenax.shared.contact_information:4.0.0."@en ;
+   samm-c:baseCharacteristic [ a samm:Characteristic ; samm:dataType xsd:string ] ;
+   samm-c:constraint [ a samm-c:RegularExpressionConstraint ; samm:value "^[a-zA-Z0-9.!#$%&?*+\\/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$" ] .
+
+:WebAddressCharacteristic a samm:Characteristic ;
+   samm:description "Web address."@en ;
+   samm:dataType xsd:anyURI .
+
+:AddressCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single address."@en ;
+   samm:dataType :Address .
+
+:RelatedLocationList a samm-c:List ;
+   samm:description "List of related location."@en ;
+   samm:dataType :RelatedLocation .
+
+:RelatedLocationListMax2 a samm-c:Trait ;
+   samm:description "List of related location with at most 2 entries."@en ;
+   samm-c:baseCharacteristic :RelatedLocationList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:maxValue "2"^^xsd:nonNegativeInteger ] .
+
+:DecimalCharacteristic a samm:Characteristic ;
+   samm:description "Decimal number."@en ;
+   samm:dataType xsd:decimal .
+
+:LangStringList a samm-c:List ;
+   samm:description "List of language-tagged texts."@en ;
+   samm:dataType rdf:langString .
+
+:LangStringListMin1 a samm-c:Trait ;
+   samm:description "List of language-tagged texts with at least 1 entries."@en ;
+   samm-c:baseCharacteristic :LangStringList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:minValue "1"^^xsd:nonNegativeInteger ] .
+
+:ChangeIndicatorCharacteristic a samm-c:Enumeration ;
+   samm:preferredName "Change indicator"@en ;
+   samm:description "Change indicator of the purchase order, line item or distribution level compared with the previous version."@en ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "New" "Changed" "Unchanged" "Cancelled" ) .
+
+:PositiveIntegerCharacteristic a samm:Characteristic ;
+   samm:description "Positive integer."@en ;
+   samm:dataType xsd:positiveInteger .
+
+:PartyIdentifierList a samm-c:List ;
+   samm:description "List of party identifier."@en ;
+   samm:dataType :PartyIdentifier .
+
+:TextListMax4 a samm-c:Trait ;
+   samm:description "List of texts with at most 4 entries."@en ;
+   samm-c:baseCharacteristic :TextList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:maxValue "4"^^xsd:nonNegativeInteger ] .
+
+:ContactCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single contact."@en ;
+   samm:dataType :Contact .
+
+:LocationCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single location."@en ;
+   samm:dataType :Location .
+
+:AddressList a samm-c:List ;
+   samm:description "List of address."@en ;
+   samm:dataType :Address .
+
+:ProductDetailsCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single product details."@en ;
+   samm:dataType :ProductDetails .
+
+:DistributionLevelList a samm-c:List ;
+   samm:description "List of distribution level."@en ;
+   samm:dataType :DistributionLevel .
+
+:DistributionLevelListMin1 a samm-c:Trait ;
+   samm:description "List of distribution level with at least 1 entries."@en ;
+   samm-c:baseCharacteristic :DistributionLevelList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:minValue "1"^^xsd:nonNegativeInteger ] .
+
+:ProductRelatedIdList a samm-c:List ;
+   samm:description "List of product related id."@en ;
+   samm:dataType :ProductRelatedId .
+
+:ShipToCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single ship to."@en ;
+   samm:dataType :ShipTo .
+
+:ShipFromList a samm-c:List ;
+   samm:description "List of ship from."@en ;
+   samm:dataType :ShipFrom .
+
+:ShipFromListMin1 a samm-c:Trait ;
+   samm:description "List of ship from with at least 1 entries."@en ;
+   samm-c:baseCharacteristic :ShipFromList ;
+   samm-c:constraint [ a samm-c:LengthConstraint ; samm-c:minValue "1"^^xsd:nonNegativeInteger ] .
+
+:InvoiceeCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single invoicee."@en ;
+   samm:dataType :Invoicee .
+
+:ProductionPlantList a samm-c:List ;
+   samm:description "List of production plant."@en ;
+   samm:dataType :ProductionPlant .
+
+:PackageDetailsCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single package details."@en ;
+   samm:dataType :PackageDetails .
+
+:DeliveryTermsCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single delivery terms."@en ;
+   samm:dataType :DeliveryTerms .
+
+:PriceDetailsList a samm-c:List ;
+   samm:description "List of price details."@en ;
+   samm:dataType :PriceDetails .
+
+:QuantityCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single quantity."@en ;
+   samm:dataType :Quantity .
+
+:PackageDimensionsCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single package dimensions."@en ;
+   samm:dataType :PackageDimensions .
+
+:CountCharacteristic a samm:Characteristic ;
+   samm:description "Count of items."@en ;
+   samm:dataType xsd:nonNegativeInteger .
+
+:MonetaryAmountCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single monetary amount."@en ;
+   samm:dataType :MonetaryAmount .
+
+:DateCharacteristic a samm:Characteristic ;
+   samm:description "Calendar date without time."@en ;
+   samm:dataType xsd:date .
+
+:PriceConditionList a samm-c:List ;
+   samm:description "List of price condition."@en ;
+   samm:dataType :PriceCondition .
+
+:MaterialPriceNotationCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single material price notation."@en ;
+   samm:dataType :MaterialPriceNotation .
+
+:ForeignCurrencyCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single foreign currency."@en ;
+   samm:dataType :ForeignCurrency .
+
+:MaterialWeightCharacteristic a samm-c:SingleEntity ;
+   samm:description "Single material weight."@en ;
+   samm:dataType :MaterialWeight .
+
+:PartyIdentifier a samm:Entity ;
+   samm:preferredName "Party IDentifier"@en ;
+   samm:description "Identifier of a party issued by a given agency."@en ;
+   samm:properties ( [ samm:property :partyId ; samm:payloadName "id" ] :agencyId ) .
+
+:Address a samm:Entity ;
+   samm:preferredName "Address"@en ;
+   samm:description "Postal address."@en ;
+   samm:properties ( [ samm:property :addressTypeCode ; samm:optional true ] [ samm:property :addressLines ; samm:optional true ] [ samm:property :streets ; samm:optional true ] [ samm:property :city ; samm:optional true ] [ samm:property :postalCode ; samm:optional true ] [ samm:property :countrySubDivision ; samm:optional true ] [ samm:property :countryCode ; samm:optional true ] [ samm:property :geoCoordinates ; samm:optional true ] ) .
+
+:GeoCoordinates a samm:Entity ;
+   samm:preferredName "Geo Coordinates"@en ;
+   samm:description "Geographic coordinates in WGS 84."@en ;
+   samm:properties ( :latitude :longitude [ samm:property :altitude ; samm:optional true ] ) .
+
+:Contact a samm:Entity ;
+   samm:preferredName "Contact"@en ;
+   samm:description "Contact person or function at a party or location."@en ;
+   samm:properties ( [ samm:property :contactId ; samm:optional true ] [ samm:property :contactName ; samm:optional true ; samm:payloadName "name" ] [ samm:property :departmentName ; samm:optional true ] [ samm:property :contactPersonName ; samm:optional true ] [ samm:property :contactPersonShortForm ; samm:optional true ] [ samm:property :telephoneNumber ; samm:optional true ] [ samm:property :faxNumber ; samm:optional true ] [ samm:property :mobilePhoneNumber ; samm:optional true ] [ samm:property :emailAddress ; samm:optional true ] [ samm:property :internalMailAddress ; samm:optional true ] [ samm:property :webAddress ; samm:optional true ] ) .
+
+:Location a samm:Entity ;
+   samm:preferredName "Location"@en ;
+   samm:description "Location at a party, for example unloading point or storage location."@en ;
+   samm:properties ( [ samm:property :locationId ; samm:optional true ] [ samm:property :locationName ; samm:optional true ; samm:payloadName "name" ] [ samm:property :address ; samm:optional true ] [ samm:property :relatedLocations ; samm:optional true ] ) .
+
+:RelatedLocation a samm:Entity ;
+   samm:preferredName "Related Location"@en ;
+   samm:description "Location related to another location."@en ;
+   samm:properties ( [ samm:property :locationId ; samm:optional true ] [ samm:property :locationName ; samm:optional true ; samm:payloadName "name" ] [ samm:property :address ; samm:optional true ] ) .
+
+:Quantity a samm:Entity ;
+   samm:preferredName "Quantity"@en ;
+   samm:description "Quantity with unit."@en ;
+   samm:properties ( [ samm:property :quantityValue ; samm:payloadName "value" ] [ samm:property :unitCode ; samm:optional true ] ) .
+
+:MonetaryAmount a samm:Entity ;
+   samm:preferredName "Monetary Amount"@en ;
+   samm:description "Amount of money."@en ;
+   samm:properties ( :amount [ samm:property :currencyCode ; samm:optional true ] ) .
+
+:Note a samm:Entity ;
+   samm:preferredName "Note"@en ;
+   samm:description "Free-text note."@en ;
+   samm:properties ( [ samm:property :subjectCode ; samm:optional true ] :texts ) .
+
+:ChangeInformation a samm:Entity ;
+   samm:preferredName "Change Information"@en ;
+   samm:description "Change of an element compared with the previous version of the purchase order."@en ;
+   samm:properties ( :changeIndicator [ samm:property :changeDate ; samm:optional true ] [ samm:property :changeReasonCode ; samm:optional true ] [ samm:property :changeReasonText ; samm:optional true ] ) .
+
+:OrderInformation a samm:Entity ;
+   samm:preferredName "Order Information"@en ;
+   samm:description "Identification and version of the purchase order."@en ;
+   samm:properties ( :orderId [ samm:property :orderIssueDate ; samm:payloadName "issueDate" ] :version [ samm:property :initialOrderDate ; samm:optional true ] ) .
+
+:ReferencedDocument a samm:Entity ;
+   samm:preferredName "Referenced Document"@en ;
+   samm:description "Document referenced by the purchase order."@en ;
+   samm:properties ( [ samm:property :documentTypeCode ; samm:payloadName "typeCode" ] [ samm:property :documentId ; samm:optional true ] [ samm:property :documentLineId ; samm:optional true ] [ samm:property :referenceTexts ; samm:optional true ] [ samm:property :documentIssueDate ; samm:optional true ; samm:payloadName "issueDate" ] ) .
+
+:Buyer a samm:Entity ;
+   samm:preferredName "Buyer"@en ;
+   samm:description "Customer who places the purchase order."@en ;
+   samm:properties ( :bpnl [ samm:property :partyIds ; samm:optional true ] [ samm:property :names ; samm:optional true ] [ samm:property :address ; samm:optional true ] :purchasingContact ) .
+
+:Seller a samm:Entity ;
+   samm:preferredName "Seller"@en ;
+   samm:description "Supplier who receives the purchase order."@en ;
+   samm:properties ( :bpnl [ samm:property :partyIds ; samm:optional true ] [ samm:property :names ; samm:optional true ] [ samm:property :address ; samm:optional true ] ) .
+
+:ShipTo a samm:Entity ;
+   samm:preferredName "Ship To"@en ;
+   samm:description "Place the goods are delivered to."@en ;
+   samm:properties ( [ samm:property :bpnsOrBpna ; samm:payloadName "bpn" ] [ samm:property :partyIds ; samm:optional true ] [ samm:property :names ; samm:optional true ] [ samm:property :address ; samm:optional true ] [ samm:property :informationContact ; samm:optional true ] [ samm:property :deliveryContact ; samm:optional true ] [ samm:property :purchasingContact ; samm:optional true ] [ samm:property :scheduleContact ; samm:optional true ] [ samm:property :materialControlContact ; samm:optional true ] [ samm:property :unloadingLocation ; samm:optional true ] [ samm:property :storageLocation ; samm:optional true ] [ samm:property :internalDestinationLocation ; samm:optional true ] ) .
+
+:ShipFrom a samm:Entity ;
+   samm:preferredName "Ship From"@en ;
+   samm:description "Place the goods are shipped from."@en ;
+   samm:properties ( [ samm:property :bpnsOrBpna ; samm:payloadName "bpn" ] [ samm:property :partyIds ; samm:optional true ] [ samm:property :names ; samm:optional true ] [ samm:property :address ; samm:optional true ] [ samm:property :informationContact ; samm:optional true ] [ samm:property :expeditionContact ; samm:optional true ] [ samm:property :loadingLocation ; samm:optional true ] ) .
+
+:Invoicee a samm:Entity ;
+   samm:preferredName "Invoicee"@en ;
+   samm:description "Party that receives the invoice."@en ;
+   samm:properties ( [ samm:property :invoiceeBpnl ; samm:optional true ; samm:payloadName "bpnl" ] [ samm:property :partyIds ; samm:optional true ] [ samm:property :names ; samm:optional true ] [ samm:property :addresses ; samm:optional true ] [ samm:property :informationContact ; samm:optional true ] ) .
+
+:ProductionPlant a samm:Entity ;
+   samm:preferredName "Production Plant"@en ;
+   samm:description "Plant of the Customer where the goods are used."@en ;
+   samm:properties ( [ samm:property :plantBpns ; samm:optional true ; samm:payloadName "bpns" ] [ samm:property :partyIds ; samm:optional true ] [ samm:property :names ; samm:optional true ] [ samm:property :addresses ; samm:optional true ] ) .
+
+:LineItem a samm:Entity ;
+   samm:preferredName "Line Item"@en ;
+   samm:description "Position of the purchase order."@en ;
+   samm:properties ( :lineId [ samm:property :lineItemChangeInformation ; samm:optional true ] :productDetails :distributionLevels [ samm:property :deliveryQuota ; samm:optional true ] [ samm:property :lineItemNotes ; samm:optional true ] ) .
+
+:ProductDetails a samm:Entity ;
+   samm:preferredName "Product Details"@en ;
+   samm:description "Ordered product."@en ;
+   samm:properties ( :buyerAssignedProductId [ samm:property :changeIndex ; samm:optional true ] [ samm:property :sellerAssignedProductId ; samm:optional true ] [ samm:property :otherProductRelatedIds ; samm:optional true ] :productNames [ samm:property :productDescriptions ; samm:optional true ] [ samm:property :productCategoryCode ; samm:optional true ] ) .
+
+:ProductRelatedId a samm:Entity ;
+   samm:preferredName "Product Related ID"@en ;
+   samm:description "Further identifier of the product."@en ;
+   samm:properties ( :objectClassTypeCode [ samm:property :productRelatedId ; samm:payloadName "id" ] :identityQualifierCode ) .
+
+:DistributionLevel a samm:Entity ;
+   samm:preferredName "Distribution Level"@en ;
+   samm:description "Delivery-related details of a position."@en ;
+   samm:properties ( :distributionLevelId :changeInformation :shipTo :shipFrom [ samm:property :invoicee ; samm:optional true ] [ samm:property :productionPlants ; samm:optional true ] [ samm:property :packageDetails ; samm:optional true ] :deliveryTerms :paymentTerms [ samm:property :usageKey ; samm:optional true ] [ samm:property :priceDetails ; samm:optional true ] ) .
+
+:PackageDetails a samm:Entity ;
+   samm:preferredName "Package Details"@en ;
+   samm:description "Packaging of the goods."@en ;
+   samm:properties ( [ samm:property :packageTypeCodes ; samm:optional true ] [ samm:property :packagingLevelCode ; samm:optional true ] [ samm:property :packagingTermsCode ; samm:optional true ] [ samm:property :packageQuantity ; samm:optional true ] [ samm:property :packageDimensions ; samm:optional true ] [ samm:property :maximumLoadingWeight ; samm:optional true ] [ samm:property :maximumStorageStackability ; samm:optional true ] [ samm:property :maximumTransportStackability ; samm:optional true ] [ samm:property :tareWeight ; samm:optional true ] [ samm:property :containedPackagesQuantity ; samm:optional true ] [ samm:property :containedProductsQuantity ; samm:optional true ] ) .
+
+:PackageDimensions a samm:Entity ;
+   samm:preferredName "Package Dimensions"@en ;
+   samm:description "Dimensions of a package."@en ;
+   samm:properties ( [ samm:property :length ; samm:optional true ] [ samm:property :width ; samm:optional true ] [ samm:property :height ; samm:optional true ] [ samm:property :volume ; samm:optional true ] ) .
+
+:DeliveryTerms a samm:Entity ;
+   samm:preferredName "Delivery Terms"@en ;
+   samm:description "Delivery terms."@en ;
+   samm:properties ( [ samm:property :deliveryTermsCode ; samm:optional true ] [ samm:property :deliveryTermsDescription ; samm:optional true ] [ samm:property :deliveryTermsLocation ; samm:optional true ] ) .
+
+:PriceDetails a samm:Entity ;
+   samm:preferredName "Price Details"@en ;
+   samm:description "Price valid for a position."@en ;
+   samm:properties ( [ samm:property :priceInformationId ; samm:optional true ] [ samm:property :basePrice ; samm:optional true ] [ samm:property :effectivePrice ; samm:optional true ] :validFrom [ samm:property :validTo ; samm:optional true ] [ samm:property :unitPriceBaseQuantity ; samm:optional true ] [ samm:property :priceCategoryCode ; samm:optional true ] [ samm:property :priceConditions ; samm:optional true ] ) .
+
+:PriceCondition a samm:Entity ;
+   samm:preferredName "Price Condition"@en ;
+   samm:description "Condition that changes the price."@en ;
+   samm:properties ( :priceConditionCode :priceConditionDescription :validFrom [ samm:property :validTo ; samm:optional true ] :conditionPrice :priceChangePercentage [ samm:property :materialPriceNotation ; samm:optional true ] [ samm:property :materialSurchargeLumpSum ; samm:optional true ] [ samm:property :participationRate ; samm:optional true ] [ samm:property :foreignCurrency ; samm:optional true ] [ samm:property :foreignCurrencyConditionPrice ; samm:optional true ] ) .
+
+:MaterialPriceNotation a samm:Entity ;
+   samm:preferredName "Material Price Notation"@en ;
+   samm:description "Raw material price a condition is based on."@en ;
+   samm:properties ( :materialNotation :materialNotationBaseQuantity [ samm:property :materialWeight ; samm:optional true ] ) .
+
+:MaterialWeight a samm:Entity ;
+   samm:preferredName "Material Weight"@en ;
+   samm:description "Weight of a raw material in the product."@en ;
+   samm:properties ( [ samm:property :quantityValue ; samm:payloadName "value" ] :weightTypeCode [ samm:property :unitCode ; samm:optional true ] ) .
+
+:ForeignCurrency a samm:Entity ;
+   samm:preferredName "Foreign Currency"@en ;
+   samm:description "Foreign currency a condition is based on."@en ;
+   samm:properties ( [ samm:property :foreignCurrencyCode ; samm:payloadName "currencyCode" ] [ samm:property :exchangeRate ; samm:optional true ] [ samm:property :exchangeRateDate ; samm:optional true ] ) .
