@@ -2,6 +2,14 @@
 
 All notable changes to this model will be documented in this file.
 
+## [10.0.1] - Unreleased
+
+### Changed
+
+- Corrected spelling, copy-paste, encoding, and URL errors in preferred names and descriptions
+- Aligned descriptive texts with the existing model: DQI range 1 to 5, five retrospective/prospective PCF types, allocation options matching the enumeration, and packaging GWP including/excluding biogenic uptake labels
+- Added the missing description of `AllocationRecycledCarbonCharacteristic`
+
 ## [10.0.0] - 26.09
 
 ### Changed
