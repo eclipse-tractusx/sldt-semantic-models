@@ -9,8 +9,6 @@ All notable changes to this model will be documented in this file.
 - Corrected spelling, copy-paste, encoding, and URL errors in preferred names and descriptions
 - Aligned descriptive texts with the existing model: DQI range 1 to 5, five retrospective/prospective PCF types, allocation options matching the enumeration, and packaging GWP including/excluding biogenic uptake labels
 - Added the missing description of `AllocationRecycledCarbonCharacteristic`
-- Added enumeration value `cut-off plus` for `allocationRecycledCarbon`; existing 10.0.0 payloads remain valid
-- Allowed negative values for `packagingPcfIncludingBiogenicUptake` by using `PositiveOrNegativeEmission`, matching production and distribution including-uptake; existing 10.0.0 payloads remain valid
 
 ## [10.0.0] - 26.09
 
